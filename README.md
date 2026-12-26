@@ -94,7 +94,7 @@ artifact identities. It does not infer these from SHAP. The opt-in
 `shap_local_v2` Python interface validates a bounded tolerance receipt and retains
 the actual native output and explicit numeric residual. The existing v1 export
 and four CLI commands retain their strict tolerance and schema unchanged.
-See [adapter and separate v2 API](docs/ADAPTER.md). For a separate optional pinned CPU replay on public Wine data, see the [native Wine adapter example](docs/NATIVE_WINE_REPLAY.md). This replay measures compatibility with independently queried native outputs, not the fidelity of every attribution or a new attribution method. For a separate optional CPU-only test of interoperability with the real citing CLE-SH toolkit on public industrial data, see the [CLE-SH adapter replay](docs/CLESH_REPLAY.md).
+See [adapter and separate v2 API](docs/ADAPTER.md). For a separate optional pinned CPU replay on public Wine data, see the [native Wine adapter example](docs/NATIVE_WINE_REPLAY.md). This replay measures compatibility with independently queried native outputs, not the fidelity of every attribution or a new attribution method. For a separate optional CPU-only test of interoperability with the real citing CLE-SH toolkit on public industrial data, see the [CLE-SH adapter replay](docs/CLESH_REPLAY.md). For a separate defensive arithmetic check for regrouped SHAP contributions, see the [grouped SHAP validation recipe](docs/GROUPED_SHAP_REPLAY.md).
 
 An LLM integration can generate a list of claims with
 `kind: "contribution"`, `feature`, `value`, `direction`,
