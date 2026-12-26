@@ -1,0 +1,108 @@
+{
+  "aggregate": {
+    "formats": {
+      "alignment": {
+        "class_exact_match": 20,
+        "class_semantic_match": 30,
+        "explingo_complete_top5": 30,
+        "xaistories_complete_top5": 30
+      },
+      "class_distribution": {
+        "0": 10,
+        "1": 20
+      },
+      "distinct_matches": 24,
+      "free_form_sample": {
+        "cases": 3,
+        "digest": "9964106a180223a5c5a0ada916d490b0ca0a7ec8e922ce70da9e7b1b8feb04d5",
+        "distinct_vectors": 2,
+        "documents": 15
+      },
+      "methods": {
+        "explingo": {
+          "class0_ambiguous_rows": 0,
+          "orientation_sign_match": 150,
+          "orientation_sign_n": 150,
+          "parsed_all": 30,
+          "rows": 30,
+          "sign_literal_match": 150,
+          "sign_literal_n": 150,
+          "topk_complete": 30
+        },
+        "talktomodel": {
+          "class0_ambiguous_rows": 10,
+          "id_match": 30,
+          "native_pred_match": 30,
+          "orientation_sign_match": 100,
+          "orientation_sign_n": 100,
+          "parsed_all": 30,
+          "rank_match": 150,
+          "rank_n": 150,
+          "rows": 30,
+          "sign_literal_match": 150,
+          "sign_literal_n": 150,
+          "topk_complete": 30
+        },
+        "templated_narrative": {
+          "class0_ambiguous_rows": 10,
+          "native_pred_match": 30,
+          "orientation_sign_match": 80,
+          "orientation_sign_n": 80,
+          "parsed_all": 30,
+          "rank_match": 120,
+          "rank_n": 120,
+          "rows": 30,
+          "sign_literal_match": 120,
+          "sign_literal_n": 120,
+          "topk_complete": 30
+        }
+      },
+      "unique_shap_vectors": 9
+    },
+    "pyyaml": "6.0.3",
+    "reconstruction": {
+      "heldout_row_matches": 30,
+      "n": 128,
+      "native_base_plus_shap_max_residual": 1.1102230246251565e-16,
+      "native_class_match": 30,
+      "native_full_coalition_max_residual": 1.1102230246251565e-16,
+      "raw_test_sample_exact_matches": 30,
+      "shap_max_abs_diff": 4.848966613675565e-05,
+      "source_shap_exact_rounded_rows": 30,
+      "test": 30,
+      "train": 73,
+      "validation": 25
+    },
+    "score_profiles": {
+      "boundary_points": 2018,
+      "flat_and_nonzero": 60,
+      "flat_to_base": 480,
+      "in_range_and_nonzero": 149,
+      "in_range_flat_and_nonzero": 59,
+      "in_range_nonzero_flat_on_observed_inputs": 59,
+      "linked_negative_and_flat": 2,
+      "max_abs_error": 1.1102230246251565e-16,
+      "outside_training_bounds": 2,
+      "queries": 570,
+      "reported_nonzero": 150,
+      "support_points": 11340
+    }
+  },
+  "environment": {
+    "architecture": "x86_64",
+    "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "platform": "Linux",
+    "python": "3.12.16",
+    "scikit_learn": "1.8.0",
+    "scipy": "1.17.0",
+    "threads": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "revision": "d00dc4bebff52b06bc41695a13f52c4aff5a47bd"
+}

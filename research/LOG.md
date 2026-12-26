@@ -45,3 +45,24 @@
   A profile still provides the full set of reachable scores for auditing
   questions about direction and range. Investigate which explanation
   claims can actually be checked on independent native evidence.
+
+## 2026-12-26 · Three external diagnostics
+
+- Replayed the prior [external pilots](EXTERNAL.md) from verified source
+  files. Their published formats, semantic parsing targets and policy actions
+  supply different kinds of evidence. No API calls or human grading were used.
+- In a post-hoc extension, every numerical FIFA feature was tested against
+  native scores. Of 149 in-range coordinates with a reported nonzero
+  contribution, 59 had a flat score profile. Only nine distinct rounded
+  explanation vectors occur in these 30 cases.
+- The frozen TalkToModel implementation sorted tied margins by string ID.
+  Rechecking stable source order changed zero routing decisions. The XAI
+  subset failed both selective routing criteria.
+- Replaced the previous manually reviewed FAX class import with an
+  independent functional implementation. All 864 paired action decisions
+  have the same digest as the original class. A zero denominator for errors
+  among unchecked cases is now represented by JSON null.
+- Neither pilot justifies a larger free-form routing study on its own.
+  Next, test which score claims an actual attribution workflow can support
+  on fresh domains. Preserve the distinction between a correct contribution
+  and any interpretation about what an edit will achieve.

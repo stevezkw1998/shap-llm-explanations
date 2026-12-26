@@ -1,0 +1,144 @@
+{
+  "aggregate": {
+    "action_digest": "01f6e3f91d255db8f62372549c05981ea6018b898c62075e0e426192ba047c85",
+    "always_query": {
+      "change_recall": 1.0,
+      "error_all": 0.0,
+      "error_unqueried": null,
+      "queries": 576,
+      "state_groups": 144,
+      "unqueried": 0,
+      "wrong_actions": 0,
+      "wrong_state_groups": 0
+    },
+    "budget": {
+      "0.25": {
+        "learned_risk": {
+          "change_recall": 0.5276073619631901,
+          "error_all": 0.13368055555555555,
+          "error_unqueried": 0.17824074074074073,
+          "predictions_are_not_verifications": true,
+          "queries": 144,
+          "state_groups": 144,
+          "unqueried": 432,
+          "wrong_actions": 77,
+          "wrong_state_groups": 57
+        },
+        "low_margin": {
+          "change_recall": 0.49079754601226994,
+          "error_all": 0.1440972222222222,
+          "error_unqueried": 0.19212962962962962,
+          "predictions_are_not_verifications": true,
+          "queries": 144,
+          "state_groups": 144,
+          "unqueried": 432,
+          "wrong_actions": 83,
+          "wrong_state_groups": 51
+        },
+        "margin_per_distance": {
+          "change_recall": 0.48466257668711654,
+          "error_all": 0.14583333333333334,
+          "error_unqueried": 0.19444444444444445,
+          "predictions_are_not_verifications": true,
+          "queries": 144,
+          "state_groups": 144,
+          "unqueried": 432,
+          "wrong_actions": 84,
+          "wrong_state_groups": 54
+        },
+        "random_matched": {
+          "max": 134,
+          "mean_wrong_actions": 122.012,
+          "min": 105,
+          "n_seeds": 500,
+          "p025": 112.0,
+          "p975": 131.0,
+          "queries": 144
+        }
+      },
+      "0.5": {
+        "learned_risk": {
+          "change_recall": 0.7914110429447853,
+          "error_all": 0.059027777777777776,
+          "error_unqueried": 0.11805555555555555,
+          "predictions_are_not_verifications": true,
+          "queries": 288,
+          "state_groups": 144,
+          "unqueried": 288,
+          "wrong_actions": 34,
+          "wrong_state_groups": 28
+        },
+        "low_margin": {
+          "change_recall": 0.7668711656441718,
+          "error_all": 0.06597222222222222,
+          "error_unqueried": 0.13194444444444445,
+          "predictions_are_not_verifications": true,
+          "queries": 288,
+          "state_groups": 144,
+          "unqueried": 288,
+          "wrong_actions": 38,
+          "wrong_state_groups": 28
+        },
+        "margin_per_distance": {
+          "change_recall": 0.7975460122699386,
+          "error_all": 0.057291666666666664,
+          "error_unqueried": 0.11458333333333333,
+          "predictions_are_not_verifications": true,
+          "queries": 288,
+          "state_groups": 144,
+          "unqueried": 288,
+          "wrong_actions": 33,
+          "wrong_state_groups": 26
+        },
+        "random_matched": {
+          "max": 101,
+          "mean_wrong_actions": 81.438,
+          "min": 62,
+          "n_seeds": 500,
+          "p025": 70.0,
+          "p975": 93.0,
+          "queries": 288
+        }
+      }
+    },
+    "checks": {
+      "n": 1080,
+      "numpy_argmax_agree": 1080,
+      "numpy_max_abs_q_diff": 4.76837158203125e-06,
+      "per_row_n": 36,
+      "single_max_abs_q_diff": 6.67572021484375e-06
+    },
+    "dev_changes": 104,
+    "dev_n": 288,
+    "never_query": {
+      "change_recall": 0.0,
+      "error_all": 0.2829861111111111,
+      "error_unqueried": 0.2829861111111111,
+      "queries": 0,
+      "state_groups": 144,
+      "unqueried": 576,
+      "wrong_actions": 163,
+      "wrong_state_groups": 84
+    },
+    "test_changes": 163,
+    "test_n": 576,
+    "torch_version": "2.9.1+cpu"
+  },
+  "environment": {
+    "architecture": "x86_64",
+    "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "platform": "Linux",
+    "python": "3.12.16",
+    "scikit_learn": "1.8.0",
+    "scipy": "1.17.0",
+    "threads": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "revision": "f60157c9f28583783f4d2a779df6b33577fc131f"
+}

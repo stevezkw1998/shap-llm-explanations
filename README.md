@@ -149,9 +149,10 @@ The [optional CPU research directory](research/README.md) tests what a fitted
 tree model predicts when one numerical input changes. It includes an independent
 native oracle, compiled controls, reproducible public-data experiments and
 [negative results](research/SKLEARN.md). The [binary XGBoost replay](research/XGBOOST.md)
-checks numerical boundaries, missing values and end-to-end costs. The search answers a different question
-from the sign of a SHAP contribution. No changes to the four CLI commands or
-their dependencies are required.
+checks numerical boundaries, missing values and end-to-end costs.
+[Three external pilots](research/EXTERNAL.md) illustrate why an attribution,
+a model response to an edit and the wording of a narrative need separate
+checks. The four CLI commands retain their original dependencies.
 
 ## Useful next research directions
 

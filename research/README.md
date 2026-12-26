@@ -18,6 +18,9 @@ prose, human understanding, physical feasibility or causal effects.
   The general 30% warm speed criterion failed against the bounded control.
 - [sklearn classifiers and regressors](SKLEARN.md) cover three ensemble
   families, short searches and the batch-size crossover for sensitivity grids.
+- [External diagnostics](EXTERNAL.md) reconstruct published soccer
+  attributions and test two selective query policies against public sources.
+  The results separate the meaning of a claim from the model's response.
 - [Prior methods](COMPARATORS.md) documents the objective and numerical
   differences with CF-Maps, FACET and OCEAN.
 

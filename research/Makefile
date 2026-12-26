@@ -17,3 +17,7 @@ xgb_slice.so: xgb_slice.cpp
 .PHONY: xgb-test
 xgb-test: xgb_slice.so
 	python3 -B -m unittest discover -s xgb_tests -v
+
+.PHONY: external-test
+external-test: interval_native.so
+	python3 -B -m unittest discover -s external_tests -v
