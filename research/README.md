@@ -13,7 +13,9 @@ prose, human understanding, physical feasibility or causal effects.
 ## Choose a replay
 
 - [Test which edits have a training value](SUPPORT.md) across two model
-  families. Check a sufficient condition for preserving feasibility.
+  families. Check a sufficient condition for preserving feasibility,
+  then [replay every stricter score threshold](THRESHOLDS.md) to
+  see where shortcuts break.
 - [Verify the printed coordinate](DISPLAY.md) against the actual model.
   Six significant digits lost the requested score on 513 of 845 answers.
   A shorter replay checks the mechanism without enumerating the full grid.

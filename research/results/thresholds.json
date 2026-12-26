@@ -1,0 +1,491 @@
+{
+  "domains": {
+    "glass": {
+      "forest": {
+        "scores": {
+          "answers_sha256": "ff09919ea0de0f19e16fdd9c205c67fa9eeb979596edfcebe7b05a017dfd7c9e",
+          "any": {
+            "queries": 158,
+            "rows": 62
+          },
+          "any_large": {
+            "queries": 63,
+            "rows": 42
+          },
+          "base_rows": 64,
+          "critical_scores": 8799,
+          "events": {
+            "adjacent_abstained": {
+              "queries": 86,
+              "rows": 54,
+              "scores": 122
+            },
+            "adjacent_nonoptimal": {
+              "queries": 67,
+              "rows": 46,
+              "scores": 166
+            },
+            "support_lost": {
+              "queries": 17,
+              "rows": 11,
+              "scores": 18
+            },
+            "two_sides_abstained": {
+              "queries": 70,
+              "rows": 50,
+              "scores": 87
+            },
+            "two_sides_nonoptimal": {
+              "queries": 5,
+              "rows": 4,
+              "scores": 15
+            }
+          },
+          "fixed_continuous": 47,
+          "fixed_supported": 47,
+          "large_events": {
+            "adjacent_abstained": {
+              "queries": 48,
+              "rows": 39,
+              "scores": 58
+            },
+            "adjacent_nonoptimal": {
+              "queries": 15,
+              "rows": 15,
+              "scores": 48
+            },
+            "support_lost": {
+              "queries": 1,
+              "rows": 1,
+              "scores": 1
+            },
+            "two_sides_abstained": {
+              "queries": 48,
+              "rows": 39,
+              "scores": 58
+            },
+            "two_sides_nonoptimal": {
+              "queries": 0,
+              "rows": 0,
+              "scores": 0
+            }
+          },
+          "large_scores": 3321,
+          "native_points": 129236,
+          "nonconstant_relative_to_origin": 576,
+          "queries": 576,
+          "rechecked_events": 306
+        },
+        "seconds": 12.069972441997379
+      },
+      "xgb": {
+        "scores": {
+          "answers_sha256": "30b37019b0df8050fac41a17b77b93e243d3b8c22492491bf4352b346cd68009",
+          "any": {
+            "queries": 6,
+            "rows": 6
+          },
+          "any_large": {
+            "queries": 0,
+            "rows": 0
+          },
+          "base_rows": 64,
+          "critical_scores": 3090,
+          "events": {
+            "adjacent_abstained": {
+              "queries": 0,
+              "rows": 0,
+              "scores": 0
+            },
+            "adjacent_nonoptimal": {
+              "queries": 6,
+              "rows": 6,
+              "scores": 8
+            },
+            "support_lost": {
+              "queries": 0,
+              "rows": 0,
+              "scores": 0
+            },
+            "two_sides_abstained": {
+              "queries": 0,
+              "rows": 0,
+              "scores": 0
+            },
+            "two_sides_nonoptimal": {
+              "queries": 0,
+              "rows": 0,
+              "scores": 0
+            }
+          },
+          "fixed_continuous": 72,
+          "fixed_supported": 72,
+          "large_events": {
+            "adjacent_abstained": {
+              "queries": 0,
+              "rows": 0,
+              "scores": 0
+            },
+            "adjacent_nonoptimal": {
+              "queries": 0,
+              "rows": 0,
+              "scores": 0
+            },
+            "support_lost": {
+              "queries": 0,
+              "rows": 0,
+              "scores": 0
+            },
+            "two_sides_abstained": {
+              "queries": 0,
+              "rows": 0,
+              "scores": 0
+            },
+            "two_sides_nonoptimal": {
+              "queries": 0,
+              "rows": 0,
+              "scores": 0
+            }
+          },
+          "large_scores": 435,
+          "native_points": 57323,
+          "nonconstant_relative_to_origin": 568,
+          "queries": 576,
+          "rechecked_events": 8
+        },
+        "seconds": 0.8021848360076547
+      }
+    },
+    "raisin": {
+      "forest": {
+        "scores": {
+          "answers_sha256": "6c43c1e495a86acb66e831c48e079a181f6c5840dd99891201eb9dbfe02063b2",
+          "any": {
+            "queries": 232,
+            "rows": 64
+          },
+          "any_large": {
+            "queries": 121,
+            "rows": 60
+          },
+          "base_rows": 64,
+          "critical_scores": 24003,
+          "events": {
+            "adjacent_abstained": {
+              "queries": 212,
+              "rows": 64,
+              "scores": 530
+            },
+            "adjacent_nonoptimal": {
+              "queries": 29,
+              "rows": 26,
+              "scores": 85
+            },
+            "support_lost": {
+              "queries": 9,
+              "rows": 9,
+              "scores": 9
+            },
+            "two_sides_abstained": {
+              "queries": 195,
+              "rows": 63,
+              "scores": 455
+            },
+            "two_sides_nonoptimal": {
+              "queries": 18,
+              "rows": 15,
+              "scores": 30
+            }
+          },
+          "fixed_continuous": 15,
+          "fixed_supported": 15,
+          "large_events": {
+            "adjacent_abstained": {
+              "queries": 121,
+              "rows": 60,
+              "scores": 324
+            },
+            "adjacent_nonoptimal": {
+              "queries": 1,
+              "rows": 1,
+              "scores": 5
+            },
+            "support_lost": {
+              "queries": 1,
+              "rows": 1,
+              "scores": 1
+            },
+            "two_sides_abstained": {
+              "queries": 121,
+              "rows": 60,
+              "scores": 306
+            },
+            "two_sides_nonoptimal": {
+              "queries": 1,
+              "rows": 1,
+              "scores": 2
+            }
+          },
+          "large_scores": 8627,
+          "native_points": 658494,
+          "nonconstant_relative_to_origin": 448,
+          "queries": 448,
+          "rechecked_events": 624
+        },
+        "seconds": 29.603660232998664
+      },
+      "xgb": {
+        "scores": {
+          "answers_sha256": "da55ccb4fd2b8c264decc4cbc029540306aaaf939368f24447a0e3a92054cc59",
+          "any": {
+            "queries": 7,
+            "rows": 7
+          },
+          "any_large": {
+            "queries": 1,
+            "rows": 1
+          },
+          "base_rows": 64,
+          "critical_scores": 8968,
+          "events": {
+            "adjacent_abstained": {
+              "queries": 0,
+              "rows": 0,
+              "scores": 0
+            },
+            "adjacent_nonoptimal": {
+              "queries": 7,
+              "rows": 7,
+              "scores": 14
+            },
+            "support_lost": {
+              "queries": 0,
+              "rows": 0,
+              "scores": 0
+            },
+            "two_sides_abstained": {
+              "queries": 0,
+              "rows": 0,
+              "scores": 0
+            },
+            "two_sides_nonoptimal": {
+              "queries": 0,
+              "rows": 0,
+              "scores": 0
+            }
+          },
+          "fixed_continuous": 97,
+          "fixed_supported": 97,
+          "large_events": {
+            "adjacent_abstained": {
+              "queries": 0,
+              "rows": 0,
+              "scores": 0
+            },
+            "adjacent_nonoptimal": {
+              "queries": 1,
+              "rows": 1,
+              "scores": 1
+            },
+            "support_lost": {
+              "queries": 0,
+              "rows": 0,
+              "scores": 0
+            },
+            "two_sides_abstained": {
+              "queries": 0,
+              "rows": 0,
+              "scores": 0
+            },
+            "two_sides_nonoptimal": {
+              "queries": 0,
+              "rows": 0,
+              "scores": 0
+            }
+          },
+          "large_scores": 2673,
+          "native_points": 421758,
+          "nonconstant_relative_to_origin": 448,
+          "queries": 448,
+          "rechecked_events": 14
+        },
+        "seconds": 5.881956490993616
+      }
+    },
+    "vehicle": {
+      "forest": {
+        "scores": {
+          "answers_sha256": "2a0dc762832b41f40c8701f35d197591346c6ddd7773cb6c54458a7c57db9e3d",
+          "any": {
+            "queries": 27,
+            "rows": 21
+          },
+          "any_large": {
+            "queries": 1,
+            "rows": 1
+          },
+          "base_rows": 64,
+          "critical_scores": 9224,
+          "events": {
+            "adjacent_abstained": {
+              "queries": 4,
+              "rows": 4,
+              "scores": 5
+            },
+            "adjacent_nonoptimal": {
+              "queries": 21,
+              "rows": 19,
+              "scores": 26
+            },
+            "support_lost": {
+              "queries": 2,
+              "rows": 2,
+              "scores": 2
+            },
+            "two_sides_abstained": {
+              "queries": 2,
+              "rows": 2,
+              "scores": 2
+            },
+            "two_sides_nonoptimal": {
+              "queries": 2,
+              "rows": 2,
+              "scores": 3
+            }
+          },
+          "fixed_continuous": 14,
+          "fixed_supported": 14,
+          "large_events": {
+            "adjacent_abstained": {
+              "queries": 1,
+              "rows": 1,
+              "scores": 1
+            },
+            "adjacent_nonoptimal": {
+              "queries": 0,
+              "rows": 0,
+              "scores": 0
+            },
+            "support_lost": {
+              "queries": 0,
+              "rows": 0,
+              "scores": 0
+            },
+            "two_sides_abstained": {
+              "queries": 1,
+              "rows": 1,
+              "scores": 1
+            },
+            "two_sides_nonoptimal": {
+              "queries": 0,
+              "rows": 0,
+              "scores": 0
+            }
+          },
+          "large_scores": 1960,
+          "native_points": 186967,
+          "nonconstant_relative_to_origin": 1070,
+          "queries": 1152,
+          "rechecked_events": 33
+        },
+        "seconds": 17.42600387899438
+      },
+      "xgb": {
+        "scores": {
+          "answers_sha256": "e6dc05dae411a89ace92c5fdda37e6650a6cd1bb7b7c5f96a58b7c2d7d0d0009",
+          "any": {
+            "queries": 0,
+            "rows": 0
+          },
+          "any_large": {
+            "queries": 0,
+            "rows": 0
+          },
+          "base_rows": 64,
+          "critical_scores": 4805,
+          "events": {
+            "adjacent_abstained": {
+              "queries": 0,
+              "rows": 0,
+              "scores": 0
+            },
+            "adjacent_nonoptimal": {
+              "queries": 0,
+              "rows": 0,
+              "scores": 0
+            },
+            "support_lost": {
+              "queries": 0,
+              "rows": 0,
+              "scores": 0
+            },
+            "two_sides_abstained": {
+              "queries": 0,
+              "rows": 0,
+              "scores": 0
+            },
+            "two_sides_nonoptimal": {
+              "queries": 0,
+              "rows": 0,
+              "scores": 0
+            }
+          },
+          "fixed_continuous": 83,
+          "fixed_supported": 83,
+          "large_events": {
+            "adjacent_abstained": {
+              "queries": 0,
+              "rows": 0,
+              "scores": 0
+            },
+            "adjacent_nonoptimal": {
+              "queries": 0,
+              "rows": 0,
+              "scores": 0
+            },
+            "support_lost": {
+              "queries": 0,
+              "rows": 0,
+              "scores": 0
+            },
+            "two_sides_abstained": {
+              "queries": 0,
+              "rows": 0,
+              "scores": 0
+            },
+            "two_sides_nonoptimal": {
+              "queries": 0,
+              "rows": 0,
+              "scores": 0
+            }
+          },
+          "large_scores": 623,
+          "native_points": 111640,
+          "nonconstant_relative_to_origin": 1004,
+          "queries": 1152,
+          "rechecked_events": 0
+        },
+        "seconds": 2.9951257549982984
+      }
+    }
+  },
+  "environment": {
+    "architecture": "x86_64",
+    "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "platform": "Linux",
+    "python": "3.12.16",
+    "scikit_learn": "1.8.0",
+    "scipy": "1.17.0",
+    "threads": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "xgboost_cpu": "3.1.3"
+  },
+  "plan_sha256": "096a8ca5ce2a6cbe274d03e557a60410be9f5413aca55814610f3a4427859171",
+  "support_protocol_sha256": "bd8c505f2de624ff825852780f50838012f255bfbce3718713bb321f9ccd9fce"
+}

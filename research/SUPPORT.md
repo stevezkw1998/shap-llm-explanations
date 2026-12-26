@@ -4,7 +4,8 @@
 targets. The nearest value changed 203 times.** In 69 cases the
 extra distance was at least one percent of the feature's training
 span. The two neighbor controls both returned all 328 exact supported
-answers here. One can fail even in a three-value example shown below.
+answers here. One can fail even in a three-value example shown below. A [separate threshold sweep](THRESHOLDS.md)
+found real counterexamples on these same models.
 
 Only glass met the minimum sample requirement for both models. All four
 [prespecified cross-domain decisions](SUPPORT_PROTOCOL.md) failed.

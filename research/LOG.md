@@ -153,3 +153,18 @@
   328 supported optima at these fixed targets even where the condition
   was inconclusive. Next, test whether other attainable probability
   thresholds yield a counterexample on the same fitted models.
+
+## 2026-12-26 · All attainable stricter targets
+
+- The [second plan](THRESHOLD_PROTOCOL.md) was fixed after observing
+  the zero shortcut failures at the original targets. Varying target
+  scores on those same six fits gave 58,889 critical scores over
+  4,352 coordinate queries. [985 query and score pairs](THRESHOLDS.md)
+  had a lost solution or a shortcut error. A fresh native call and a
+  rational-distance oracle verified every exception.
+- The observed-start and coverage implications held. Across the
+  forests, 29 continuous successes had no supported counterpart and
+  592 two-sided choices missed the supported minimum. The two-sided
+  control had no errors on the histogram boosters. Adjacent probes
+  were suboptimal at 22 booster targets. These are counts on reused
+  models and critical score levels, not independent cases or user risks.
