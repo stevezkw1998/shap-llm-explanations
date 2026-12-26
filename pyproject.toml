@@ -27,4 +27,4 @@ Paper = "https://arxiv.org/abs/2409.00079v2"
 shap-narrative = "shap_narrative:main"
 
 [tool.setuptools]
-py-modules = ["shap_narrative", "contrastive_delta", "provenance_drift"]
+py-modules = ["shap_narrative", "contrastive_delta", "provenance_drift", "shap_adapter", "shap_local_v2"]

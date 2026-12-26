@@ -87,6 +87,15 @@ and ties share a rank. A scalar SHAP explanation from a user-provided explainer 
 be converted to this record by pairing its feature names with the corresponding
 values; explicitly choose the correct model output and class. The four CLI commands do not compute SHAP values, run XGBoost, or infer a model's output scale. An optional CPU-only Wine demo separately exercises real trained models (see the comparison guide).
 
+For an existing, named single-row SHAP Explanation, the optional dependency-free
+Python adapter `shap_adapter.from_shap_explanation` requires an independently
+computed native model output and explicit feature, class, output-scale and
+artifact identities. It does not infer these from SHAP. The opt-in
+`shap_local_v2` Python interface validates a bounded tolerance receipt and retains
+the actual native output and explicit numeric residual. The existing v1 export
+and four CLI commands retain their strict tolerance and schema unchanged.
+See [adapter and separate v2 API](docs/ADAPTER.md). For a separate optional pinned CPU replay on public Wine data, see the [native Wine adapter example](docs/NATIVE_WINE_REPLAY.md). This replay measures compatibility with independently queried native outputs, not the fidelity of every attribution or a new attribution method.
+
 An LLM integration can generate a list of claims with
 `kind: "contribution"`, `feature`, `value`, `direction`,
 `rank`, and `unit`, pass those claims to `audit`, and use
