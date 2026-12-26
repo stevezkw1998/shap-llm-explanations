@@ -1,0 +1,1 @@
+{"base": -0.3, "prediction": 0.5, "unit": "log_odds", "features": [{"name": "feature_A", "shap": 0.7}, {"name": "feature_B", "shap": -0.2}, {"name": "feature_C", "shap": 0.3}]}

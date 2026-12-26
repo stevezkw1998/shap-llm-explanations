@@ -1,0 +1,4 @@
+[
+  {"kind":"contribution","feature":"feature_A","value":0.7,"direction":"decrease","rank":1,"unit":"probability"},
+  {"kind":"contribution","feature":"invented_feature","value":0.2,"direction":"increase","rank":2,"unit":"log_odds"}
+]

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this companion software, please cite the underlying paper."
+title: "SHAP + LLM explanations: auditable feature-attribution narratives"
+type: software
+authors:
+  - family-names: Zhu
+    given-names: Kewen
+repository-code: "https://github.com/stevezkw1998/shap-llm-explanations"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Enhancing the Interpretability of SHAP Values Using Large Language Models"
+  authors:
+    - family-names: Zeng
+      given-names: Xianlong
+    - family-names: Zhu
+      given-names: Kewen
+  year: 2024
+  journal: "arXiv preprint arXiv:2409.00079"
+  doi: "10.48550/arXiv.2409.00079"
+  url: "https://arxiv.org/abs/2409.00079"
