@@ -6,7 +6,7 @@ value, magnitude rank, and model-output scale. Runs offline with Python 3.9+, no
 model downloads, SHAP installation, or API key required for the starter examples.
 
 Research companion to [**Enhancing the Interpretability of SHAP Values Using Large Language Models**](https://arxiv.org/abs/2409.00079)
-by **Xianlong Zeng and Kewen Zhu** (2024, revised 2026).
+by **Xianlong Zeng and Kewen Zhu** ([v2, March 2026](https://arxiv.org/abs/2409.00079v2)). The original [v1, August 2024](https://arxiv.org/abs/2409.00079v1) listed Xianlong Zeng alone.
 [Paper DOI](https://doi.org/10.48550/arXiv.2409.00079) · [Citation](CITATION.cff) · [Research roadmap](docs/ROADMAP.md)
 
 ## Quick start
@@ -87,12 +87,13 @@ financial or security decision by themselves.
 ## Cite the paper
 
 ```bibtex
-@article{zeng2024enhancing,
+@article{zeng2026enhancing,
   title = {Enhancing the Interpretability of SHAP Values Using Large Language Models},
   author = {Zeng, Xianlong and Zhu, Kewen},
-  year = {2024},
-  journal = {arXiv preprint arXiv:2409.00079},
-  doi = {10.48550/arXiv.2409.00079}
+  year = {2026},
+  journal = {arXiv preprint arXiv:2409.00079v2},
+  doi = {10.48550/arXiv.2409.00079},
+  url = {https://arxiv.org/abs/2409.00079v2}
 }
 ```
 
