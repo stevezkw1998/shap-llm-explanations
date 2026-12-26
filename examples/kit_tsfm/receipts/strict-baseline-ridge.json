@@ -1,0 +1,21 @@
+{
+  "provider": "chronological Ridge direct multi-horizon coalition forecasts (not TSFM)",
+  "valid_origins": 4,
+  "invalid_origin_records_rejected": 56,
+  "per_type": {
+    "horizon_swap": 4,
+    "missing_group": 4,
+    "zero_sum_transfer": 4,
+    "missing_coalition": 4,
+    "extra_coalition": 4,
+    "native_mismatch": 4,
+    "baseline_mismatch": 4,
+    "wrong_physical_unit": 4,
+    "group_order_mismatch": 4,
+    "overlapping_history": 4,
+    "future_target_source": 4,
+    "late_future_covariate": 4,
+    "unknown_future_availability": 4,
+    "wrong_origin": 4
+  }
+}

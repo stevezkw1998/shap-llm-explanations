@@ -1,0 +1,99 @@
+{
+  "provider": "Chronos-2 actual pretrained CPU forecast",
+  "data_sha256": "2fccf354445d886e7917620b0195db1f3e3e34d5a067a93b844694a4c561255a",
+  "source_sha256": "b9d93b8a592b9a4b794b6e1a2575eecf2fb1cef7feba4dd296e01c3e78ca17fe",
+  "model_sha256": "ddcda3c7508bf2528087723e98a20707cc04b7f370ae275a9fd88078ddba4f42",
+  "numpy": "2.3.5",
+  "pandas": "2.2.3",
+  "origins": [
+    {
+      "origin": "2016-03-21T00:00:00",
+      "native_endpoints_match": true,
+      "max_residual": 5.684341886080802e-14,
+      "rows": 6,
+      "coalitions": 8
+    },
+    {
+      "origin": "2016-03-26T00:00:00",
+      "native_endpoints_match": true,
+      "max_residual": 5.684341886080802e-14,
+      "rows": 6,
+      "coalitions": 8
+    },
+    {
+      "origin": "2016-03-31T00:00:00",
+      "native_endpoints_match": true,
+      "max_residual": 0.0,
+      "rows": 6,
+      "coalitions": 8
+    },
+    {
+      "origin": "2016-04-05T00:00:00",
+      "native_endpoints_match": true,
+      "max_residual": 0.0,
+      "rows": 6,
+      "coalitions": 8
+    }
+  ],
+  "validated_horizon_rows": 24,
+  "deliberate_mutations": {
+    "horizon_swap": {
+      "adapter_reject": 4,
+      "names_total_reject": 0
+    },
+    "missing_group": {
+      "adapter_reject": 4,
+      "names_total_reject": 4
+    },
+    "zero_sum_transfer": {
+      "adapter_reject": 4,
+      "names_total_reject": 0
+    },
+    "missing_coalition": {
+      "adapter_reject": 4,
+      "names_total_reject": 0
+    },
+    "extra_coalition": {
+      "adapter_reject": 4,
+      "names_total_reject": 0
+    },
+    "native_mismatch": {
+      "adapter_reject": 4,
+      "names_total_reject": 4
+    },
+    "baseline_mismatch": {
+      "adapter_reject": 4,
+      "names_total_reject": 4
+    },
+    "wrong_physical_unit": {
+      "adapter_reject": 4,
+      "names_total_reject": 0
+    },
+    "group_order_mismatch": {
+      "adapter_reject": 4,
+      "names_total_reject": 4
+    },
+    "overlapping_history": {
+      "adapter_reject": 4,
+      "names_total_reject": 0
+    },
+    "future_target_source": {
+      "adapter_reject": 4,
+      "names_total_reject": 0
+    },
+    "late_future_covariate": {
+      "adapter_reject": 4,
+      "names_total_reject": 0
+    },
+    "unknown_future_availability": {
+      "adapter_reject": 4,
+      "names_total_reject": 0
+    },
+    "wrong_origin": {
+      "adapter_reject": 4,
+      "names_total_reject": 0
+    }
+  },
+  "first_rendered_narrative": "Forecast 2016-03-21T00:00:00 (Chronos-2 predict_df predictions column): 332.3526917 Wh per hour; coalition baseline 576.9444444 Wh per hour. recent_24h: contribution -134.6818475 Wh per hour, decrease, magnitude rank 1. older_48h: contribution -110.4414147 Wh per hour, decrease, magnitude rank 2. known_hour_calendar: contribution +0.5315093994 Wh per hour, increase, magnitude rank 3. Group attribution contributions relative to recorded coalition baseline, not causal effects. Native numeric residual and tolerance are retained in the v2 receipt; operational covariate availability requires independent source verification.",
+  "wall_seconds": 10.42511980701238
+}

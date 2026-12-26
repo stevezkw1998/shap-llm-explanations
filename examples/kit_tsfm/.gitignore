@@ -1,0 +1,7 @@
+/source/
+/kit-source/
+/chronos-model/
+/appliances.zip
+/.venv/
+/__pycache__/
+/local-result*.json
