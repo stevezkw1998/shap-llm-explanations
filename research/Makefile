@@ -33,3 +33,7 @@ contrast-test: xgb_slice.so
 .PHONY: display-test
 display-test: xgb_slice.so
 	python3 -B -m unittest discover -s display_tests -v
+
+.PHONY: support-test
+support-test: interval_native.so xgb_slice.so
+	python3 -B -m unittest discover -s support_tests -v

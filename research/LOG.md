@@ -138,3 +138,18 @@
   sklearn and 2,304 XGBoost native queries. A separate 384-query
   generated matrix passed on 16 small models. No new speed results
   were inferred from these checks.
+
+## 2026-12-26 · Restricting the available inputs
+
+- The [fixed design](SUPPORT_PROTOCOL.md) used three new domains,
+  a forest and a histogram booster on each. Removed one duplicate
+  glass entry. Checked all 4,352 model and coordinate queries, including
+  1,022,336 training-value probes. The [results](SUPPORT.md) retained
+  328 feasible edits, 203 changed nearest values and 69 increases
+  of at least 1% of a feature span. Only glass supplied enough distinct
+  feasible rows under both models. All cross-domain criteria failed.
+- A sufficient condition based on cell occupancy held on all 34
+  booster features and one forest feature. Both shortcuts found all
+  328 supported optima at these fixed targets even where the condition
+  was inconclusive. Next, test whether other attainable probability
+  thresholds yield a counterexample on the same fitted models.
