@@ -30,6 +30,28 @@ python3 shap_narrative.py audit examples/record.json examples/bad_claims.json
 # expected exit 1; direction and scale mismatches, unknown feature and missing claims
 ```
 
+## Compare two explanations or model versions
+
+```bash
+# Shared-reference comparison, including changed attribution vs changed input
+python3 shap_narrative.py contrast examples/contrast_shared_reference.json
+# Complete version/context replay; descriptive factor effects
+python3 shap_narrative.py drift examples/drift_complete.json
+# Both return exit 0 in these valid synthetic examples.
+```
+
+The comparison ledger reconciles `prediction_delta = base_delta + sum(attribution_delta)`.
+It separates changes in a feature's attribution from changes in its recorded
+input value. Model/reference/explainer changes are explicitly flagged as
+arithmetic-only; incompatible class, unit or features abstain. The drift tool
+first compares artifact fingerprints, then allocates aggregate attribution
+changes across model, reference and evaluation versions **only if complete
+factorial replay is provided**. Incomplete or arithmetic-only comparisons
+return exit 1; malformed or incompatible drift schemas return exit 2. These
+commands use only the standard library. They do not prove causation, forecast
+unseen outcomes, validate supplied fingerprints or determine model performance.
+See [comparison schemas and worked examples](docs/COMPARISONS.md).
+
 ## Input and outputs
 
 Supply one JSON object for a scalar model output with a common baseline.
@@ -47,8 +69,7 @@ Use the actual explainer output scale, not a post-transformed probability.
 Supported units: `raw`, `log_odds`, `probability`. Ranks use absolute values
 and ties share a rank. A scalar SHAP explanation from a user-provided explainer can
 be converted to this record by pairing its feature names with the corresponding
-values; explicitly choose the correct model output and class. The starter tool
-does not compute SHAP values, run XGBoost, or infer a model's output scale.
+values; explicitly choose the correct model output and class. The four CLI commands do not compute SHAP values, run XGBoost, or infer a model's output scale. An optional CPU-only Wine demo separately exercises real trained models (see the comparison guide).
 
 An LLM integration can generate a list of claims with
 `kind: "contribution"`, `feature`, `value`, `direction`,
@@ -67,9 +88,11 @@ controlled comparison of faithfulness or user comprehension.
 
 This is a **newly written independent companion starter**, not the historical
 experiment implementation or a reproduction of its reported narrative examples.
-The test fixture is invented, contains no patient, financial or other private
-records, and is not a benchmark performance result. No LLM experiments,
-user study, clinical validation, or novel method claim is made here.
+The default test fixtures are invented, contain no patient, financial or
+other private records, and are not benchmark performance results. The optional
+Wine demo is a software smoke test on public non-personal data. This repository
+does not report a new LLM experiment, user study, clinical validation, or novel
+attribution estimator.
 
 ## Useful next research directions
 

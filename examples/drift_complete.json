@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "old": {
+    "contract": {
+      "feature_ids": [
+        "feature_A",
+        "feature_B"
+      ],
+      "target_id": "synthetic target 1",
+      "unit": "log_odds",
+      "explainer": "synthetic demonstration v1",
+      "reference_semantics": "interventional",
+      "metric": "mean_abs_shap"
+    },
+    "model_sha256": "1651b0728481965bee280d677303234d59f053f8330c726b1297978ac518c0a3",
+    "reference_sha256": "a51084430511f701ebad95da64e6982207612947f1b1f9a9e1eef041a51e6c33",
+    "evaluation_sha256": "4c6a7e48d3ad1bb2de96491a6d9665a5ec5928167c782989babcee905ff98a57",
+    "values": [
+      10,
+      30
+    ]
+  },
+  "new": {
+    "contract": {
+      "feature_ids": [
+        "feature_A",
+        "feature_B"
+      ],
+      "target_id": "synthetic target 1",
+      "unit": "log_odds",
+      "explainer": "synthetic demonstration v1",
+      "reference_semantics": "interventional",
+      "metric": "mean_abs_shap"
+    },
+    "model_sha256": "2157c258d116fb31463ee66f6e2303e5e1688cd6f0d7d3b8ab95c478b3b43b7b",
+    "reference_sha256": "3211bd203109ac53469323c2a3292216899909d2badd3c374aefe1832b7d8c60",
+    "evaluation_sha256": "1146869da6188a26ae8252c2191e99537380e0065958ce2bb08e0766d639c15c",
+    "values": [
+      37,
+      35
+    ]
+  },
+  "replay": [
+    {
+      "contract": {
+        "feature_ids": [
+          "feature_A",
+          "feature_B"
+        ],
+        "target_id": "synthetic target 1",
+        "unit": "log_odds",
+        "explainer": "synthetic demonstration v1",
+        "reference_semantics": "interventional",
+        "metric": "mean_abs_shap"
+      },
+      "model_sha256": "2157c258d116fb31463ee66f6e2303e5e1688cd6f0d7d3b8ab95c478b3b43b7b",
+      "reference_sha256": "a51084430511f701ebad95da64e6982207612947f1b1f9a9e1eef041a51e6c33",
+      "evaluation_sha256": "4c6a7e48d3ad1bb2de96491a6d9665a5ec5928167c782989babcee905ff98a57",
+      "values": [
+        12,
+        29
+      ]
+    },
+    {
+      "contract": {
+        "feature_ids": [
+          "feature_A",
+          "feature_B"
+        ],
+        "target_id": "synthetic target 1",
+        "unit": "log_odds",
+        "explainer": "synthetic demonstration v1",
+        "reference_semantics": "interventional",
+        "metric": "mean_abs_shap"
+      },
+      "model_sha256": "1651b0728481965bee280d677303234d59f053f8330c726b1297978ac518c0a3",
+      "reference_sha256": "3211bd203109ac53469323c2a3292216899909d2badd3c374aefe1832b7d8c60",
+      "evaluation_sha256": "4c6a7e48d3ad1bb2de96491a6d9665a5ec5928167c782989babcee905ff98a57",
+      "values": [
+        13,
+        30
+      ]
+    },
+    {
+      "contract": {
+        "feature_ids": [
+          "feature_A",
+          "feature_B"
+        ],
+        "target_id": "synthetic target 1",
+        "unit": "log_odds",
+        "explainer": "synthetic demonstration v1",
+        "reference_semantics": "interventional",
+        "metric": "mean_abs_shap"
+      },
+      "model_sha256": "2157c258d116fb31463ee66f6e2303e5e1688cd6f0d7d3b8ab95c478b3b43b7b",
+      "reference_sha256": "3211bd203109ac53469323c2a3292216899909d2badd3c374aefe1832b7d8c60",
+      "evaluation_sha256": "4c6a7e48d3ad1bb2de96491a6d9665a5ec5928167c782989babcee905ff98a57",
+      "values": [
+        21,
+        29
+      ]
+    },
+    {
+      "contract": {
+        "feature_ids": [
+          "feature_A",
+          "feature_B"
+        ],
+        "target_id": "synthetic target 1",
+        "unit": "log_odds",
+        "explainer": "synthetic demonstration v1",
+        "reference_semantics": "interventional",
+        "metric": "mean_abs_shap"
+      },
+      "model_sha256": "1651b0728481965bee280d677303234d59f053f8330c726b1297978ac518c0a3",
+      "reference_sha256": "a51084430511f701ebad95da64e6982207612947f1b1f9a9e1eef041a51e6c33",
+      "evaluation_sha256": "1146869da6188a26ae8252c2191e99537380e0065958ce2bb08e0766d639c15c",
+      "values": [
+        14,
+        32
+      ]
+    },
+    {
+      "contract": {
+        "feature_ids": [
+          "feature_A",
+          "feature_B"
+        ],
+        "target_id": "synthetic target 1",
+        "unit": "log_odds",
+        "explainer": "synthetic demonstration v1",
+        "reference_semantics": "interventional",
+        "metric": "mean_abs_shap"
+      },
+      "model_sha256": "2157c258d116fb31463ee66f6e2303e5e1688cd6f0d7d3b8ab95c478b3b43b7b",
+      "reference_sha256": "a51084430511f701ebad95da64e6982207612947f1b1f9a9e1eef041a51e6c33",
+      "evaluation_sha256": "1146869da6188a26ae8252c2191e99537380e0065958ce2bb08e0766d639c15c",
+      "values": [
+        16,
+        31
+      ]
+    },
+    {
+      "contract": {
+        "feature_ids": [
+          "feature_A",
+          "feature_B"
+        ],
+        "target_id": "synthetic target 1",
+        "unit": "log_odds",
+        "explainer": "synthetic demonstration v1",
+        "reference_semantics": "interventional",
+        "metric": "mean_abs_shap"
+      },
+      "model_sha256": "1651b0728481965bee280d677303234d59f053f8330c726b1297978ac518c0a3",
+      "reference_sha256": "3211bd203109ac53469323c2a3292216899909d2badd3c374aefe1832b7d8c60",
+      "evaluation_sha256": "1146869da6188a26ae8252c2191e99537380e0065958ce2bb08e0766d639c15c",
+      "values": [
+        17,
+        36
+      ]
+    }
+  ]
+}

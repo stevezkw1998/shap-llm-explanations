@@ -1,4 +1,4 @@
-"""Audit typed numeric SHAP narrative claims; no model or dependencies required."""
+"""Audit and compare typed numeric SHAP attribution records; no model or dependencies required."""
 import argparse
 import json
 import math
@@ -113,13 +113,35 @@ def main():
     check = sub.add_parser("audit", help="audit a list of typed contribution claims")
     check.add_argument("record", type=Path)
     check.add_argument("claims", type=Path)
+    ctr = sub.add_parser("contrast", help="compare two compatible local SHAP attribution records")
+    ctr.add_argument("document", type=Path)
+    drf = sub.add_parser("drift", help="compare provenance and exact factorial aggregate replay")
+    drf.add_argument("document", type=Path)
     args = parser.parse_args()
     try:
-        record = json.loads(args.record.read_text())
-        result = explain(record) if args.command == "explain" else audit(record, json.loads(args.claims.read_text()))
+        if args.command in ("contrast", "drift"):
+            def unique_fields(pairs):
+                result = {}
+                for key,value in pairs:
+                    if key in result:
+                        raise ValueError("duplicate JSON field: " + key)
+                    result[key] = value
+                return result
+            doc = json.loads(args.document.read_text(), object_pairs_hook=unique_fields)
+            if args.command == "contrast":
+                from contrastive_delta import contrast_document
+                result = contrast_document(doc)
+            else:
+                from provenance_drift import compare_document
+                result = compare_document(doc)
+        else:
+            record = json.loads(args.record.read_text())
+            result = explain(record) if args.command == "explain" else audit(record, json.loads(args.claims.read_text()))
     except (ValueError, TypeError, OSError, OverflowError) as exc:
         parser.exit(2, f"Invalid input: {exc}\n")
     print(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False))
+    if args.command in ("contrast", "drift"):
+        return 0 if result["status"] in ("shared_reference_delta", "exact_replay") else 1
     return 0 if (result["audit"]["valid"] if args.command == "explain" else result["valid"]) else 1
 
 

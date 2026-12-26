@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "old": {
+    "target_id": "scalar f(x,y)=xy",
+    "model_sha256": "015d404331606afb868496724cd93992ec0a58123ff0fee1bda579564e8ca4f9",
+    "reference_sha256": "a2c508f756fd50443052e6d4dd608e8b9617507afac5be1bba5619787d3757f2",
+    "explainer": "exact 2-feature interventional Shapley, synthetic",
+    "reference_semantics": "single-reference coalition game",
+    "observed_inputs": {
+      "x": 0,
+      "y": 1
+    },
+    "record": {
+      "unit": "raw",
+      "base": 0,
+      "prediction": 0,
+      "features": [
+        {
+          "name": "x",
+          "shap": 0
+        },
+        {
+          "name": "y",
+          "shap": 0
+        }
+      ]
+    }
+  },
+  "new": {
+    "target_id": "scalar f(x,y)=xy",
+    "model_sha256": "015d404331606afb868496724cd93992ec0a58123ff0fee1bda579564e8ca4f9",
+    "reference_sha256": "a2c508f756fd50443052e6d4dd608e8b9617507afac5be1bba5619787d3757f2",
+    "explainer": "exact 2-feature interventional Shapley, synthetic",
+    "reference_semantics": "single-reference coalition game",
+    "observed_inputs": {
+      "x": 1,
+      "y": 1
+    },
+    "record": {
+      "unit": "raw",
+      "base": 0,
+      "prediction": 1,
+      "features": [
+        {
+          "name": "x",
+          "shap": 0.5
+        },
+        {
+          "name": "y",
+          "shap": 0.5
+        }
+      ]
+    }
+  }
+}
