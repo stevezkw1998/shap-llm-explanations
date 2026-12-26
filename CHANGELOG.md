@@ -15,6 +15,9 @@
   expected nonzero CLI statuses, safe synthetic fixtures and optional pinned
   public Wine model-backed smoke test using independent model-output checking
   and a Möbius oracle.
+- Reject non-finite and out-of-range numeric results even when finite input
+  snapshots overflow during endpoint subtraction, marginal/interaction replay
+  or summation. Fail closed via CLI exit 2 without a partial JSON document.
 - Preserve existing `explain` and `audit`, original tests and citation metadata.
   All four CLI commands remain standard-library-only. Optional CPU test has
   separate requirements. These changes are new companion software, not a claim

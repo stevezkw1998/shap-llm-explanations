@@ -9,7 +9,20 @@ TOL = 1e-8
 
 
 def finite(x):
-    return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
+    try:
+        return isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x)
+    except (OverflowError, TypeError, ValueError):
+        return False
+
+
+def finite_sum(values, context):
+    try:
+        value = math.fsum(values)
+    except (OverflowError, ValueError) as exc:
+        raise ValueError(f"non-finite or out-of-range {context}") from exc
+    if not finite(value):
+        raise ValueError(f"non-finite or out-of-range {context}")
+    return value
 
 
 def require_fields(d, keys):
@@ -32,7 +45,10 @@ def load_record(d):
         if not isinstance(name, str) or not name.strip() or name in vals or not finite(v):
             raise ValueError("invalid/duplicate feature or non-finite attribution")
         vals[name] = v
-    if not math.isclose(d["base"] + math.fsum(vals.values()), d["prediction"], rel_tol=TOL, abs_tol=TOL):
+    reconstructed = d["base"] + finite_sum(vals.values(), "attribution sum")
+    if not finite(reconstructed):
+        raise ValueError("non-finite or out-of-range reconstructed prediction")
+    if not math.isclose(reconstructed, d["prediction"], rel_tol=TOL, abs_tol=TOL):
         raise ValueError("additivity check failed; verify output scale, base and completeness")
     return vals
 
@@ -137,9 +153,10 @@ def main():
         else:
             record = json.loads(args.record.read_text())
             result = explain(record) if args.command == "explain" else audit(record, json.loads(args.claims.read_text()))
-    except (ValueError, TypeError, OSError, OverflowError) as exc:
+        payload = json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False)
+    except (ValueError, TypeError, OSError, ArithmeticError) as exc:
         parser.exit(2, f"Invalid input: {exc}\n")
-    print(json.dumps(result, indent=2, ensure_ascii=False, allow_nan=False))
+    print(payload)
     if args.command in ("contrast", "drift"):
         return 0 if result["status"] in ("shared_reference_delta", "exact_replay") else 1
     return 0 if (result["audit"]["valid"] if args.command == "explain" else result["valid"]) else 1

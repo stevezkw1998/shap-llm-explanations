@@ -1,4 +1,4 @@
-import copy, hashlib, itertools, math, unittest
+import copy, hashlib, itertools, json, math, unittest
 from contrastive_delta import contrast, contrast_document, render_contrast
 
 
@@ -87,3 +87,12 @@ class ContrastTests(unittest.TestCase):
         a=fixture();b=fixture();self.assertEqual(contrast_document({'old':a,'new':b,'schema_version':1})['schema_version'],1)
         for bad in ('1',True,2,None):
             with self.assertRaises(ValueError):contrast_document({'old':a,'new':b,'schema_version':bad})
+
+    def test_extreme_numeric_delta_refuses_or_serializes(self):
+        a=fixture((-1e308,0));b=fixture((1e308,0))
+        with self.assertRaisesRegex(ValueError,'not representable as finite JSON number'):contrast(a,b)
+        result=contrast(fixture((0,0)),b);self.assertEqual(result['prediction_delta'],1e308);json.dumps(result,allow_nan=False)
+
+    def test_numeric_input_string_refused(self):
+        a=fixture();b=fixture();b['record']['features'][0]['shap']='0.0'
+        with self.assertRaises(ValueError):contrast(a,b)

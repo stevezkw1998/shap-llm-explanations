@@ -1,4 +1,4 @@
-import dataclasses, hashlib, itertools, unittest
+import dataclasses, hashlib, itertools, json, unittest
 from provenance_drift import Contract,Snapshot,compare,FACTORS
 
 def h(s): return hashlib.sha256(s.encode()).hexdigest()
@@ -48,6 +48,41 @@ class Tests(unittest.TestCase):
         with self.assertRaises(ValueError): dataclasses.replace(s(0),model_sha256='bad')
         with self.assertRaises(ValueError): dataclasses.replace(C,feature_ids=('a','a'))
         with self.assertRaises(ValueError): dataclasses.replace(C,feature_ids='ab')
+    def test_nonfinite_endpoint_even_with_incomplete_replay(self):
+        c=dataclasses.replace(C,metric='mean_signed_shap')
+        old=s(0,c,(-1e308,0)); single=s(1,c,(1e308,0)); mixed=s(7,c,(1e308,0))
+        for new in (single,mixed):
+            with self.subTest(new=new.key),self.assertRaisesRegex(ValueError,'out-of-range endpoint delta'):
+                compare(old,new)
+
+    def test_finite_endpoints_nonfinite_intermediate_marginal(self):
+        c=dataclasses.replace(C,metric='mean_signed_shap')
+        with self.assertRaisesRegex(ValueError,'out-of-range factor replay marginal contrast'):
+            compare(s(0,c,(-8e307,0)),s(3,c,(-8e307,0)),[s(1,c,(1e308,0)),s(2,c,(-8e307,0))])
+
+    def test_out_of_range_interaction_even_when_factor_effects_reconcile(self):
+        c=dataclasses.replace(C,metric='mean_signed_shap')
+        # Each marginal is finite and both averaged effects are 0, but
+        # inclusion-exclusion interaction = 2e308, not a finite JSON number.
+        with self.assertRaisesRegex(ValueError,'out-of-range factor interaction'):
+            compare(s(0,c,(0,0)),s(3,c,(0,0)),[s(1,c,(-1e308,0)),s(2,c,(-1e308,0))])
+
+    def test_large_finite_average_avoids_unnecessary_sum_overflow(self):
+        c=dataclasses.replace(C,metric='mean_signed_shap')
+        # 1e308 repeated twice is too big for an unscaled sum, but average is finite.
+        result=compare(s(0,c,(0,0)),s(3,c,(1e308,0)),[s(1,c,(1e308,0)),s(2,c,(0,0))])
+        self.assertEqual(result['factor_effects']['model'],(1e308,0.0))
+        self.assertEqual(result['factor_effects']['reference'],(0.0,0.0))
+        self.assertEqual(result['endpoint_delta'],(1e308,0.0))
+        json.dumps(result,allow_nan=False)
+        limited=compare(s(0,c,(0,0)),s(3,c,(1e308,0)))
+        self.assertEqual(limited['status'],'incomplete_replay');json.dumps(limited,allow_nan=False)
+
+    def test_input_overflow_and_decimal_strings_rejected(self):
+        for value in (10**1000,'0.5'):
+            with self.assertRaisesRegex(ValueError,'finite numeric metric vector'):
+                s(0,override=(value,0))
+
     def test_invariant_reordered_input_replay(self):
         r=compare(s(0),s(7),[s(x) for x in range(1,7)]); self.assertEqual(r,compare(s(0),s(7),[s(x) for x in reversed(range(1,7))]))
 if __name__=='__main__': unittest.main()

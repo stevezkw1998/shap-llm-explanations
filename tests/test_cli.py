@@ -21,3 +21,22 @@ class CLI(unittest.TestCase):
     def test_drift_schema_invalid(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp)/'bad.json';doc=json.loads((ROOT/'examples/drift_complete.json').read_text());doc['new']['contract']['unit']='probability';p.write_text(json.dumps(doc)); r=self.runcli('drift',p);self.assertEqual(r.returncode,2);self.assertIn('incomparable',r.stderr)
+
+    def test_cli_numeric_overflow_no_traceback(self):
+        def assert_clean(cmd,obj):
+            with tempfile.TemporaryDirectory() as tmp:
+                p=Path(tmp)/'extreme.json';p.write_text(json.dumps(obj,allow_nan=False));r=self.runcli(cmd,p)
+                self.assertEqual(r.returncode,2,r.stderr);self.assertEqual(r.stdout,'');self.assertIn('Invalid input',r.stderr);self.assertNotIn('Traceback',r.stderr)
+        drift=json.loads((ROOT/'examples/drift_complete.json').read_text())
+        for x in (drift['old'],drift['new'],*drift['replay']): x['contract']['metric']='mean_signed_shap'
+        drift['old']['values']=[-1e308,0];drift['new']['values']=[1e308,0];drift['replay']=[]
+        assert_clean('drift',drift) # incomplete replay still cannot leak infinity
+        drift['new']['reference_sha256']=drift['old']['reference_sha256'];drift['new']['evaluation_sha256']=drift['old']['evaluation_sha256']
+        assert_clean('drift',drift) # complete single-factor replay
+        contrast=json.loads((ROOT/'examples/contrast_shared_reference.json').read_text())
+        for x,v in ((contrast['old'],-1e308),(contrast['new'],1e308)):
+            x['record']['base']=0;x['record']['prediction']=v;x['record']['features'][0]['shap']=v;x['record']['features'][1]['shap']=0
+        assert_clean('contrast',contrast)
+        # fsum overflows in a malformed/extreme legacy explanation input.
+        bad={'base':0,'prediction':0,'unit':'raw','features':[{'name':str(i),'shap':v} for i,v in enumerate((1e308,1e308,-1e308,-1e308))]}
+        assert_clean('explain',bad)

@@ -5,7 +5,12 @@ SHAP values, verify arbitrary LLM prose, validate model quality, or establish
 real-world causal effects. The four CLI commands require Python 3.9+ and no
 third-party dependency. All new JSON envelopes use `schema_version: 1`.
 The existing `explain` and `audit` input schemas, status codes and API remain
-unchanged. The comparison CLI rejects duplicate JSON object fields.
+unchanged. The comparison CLI rejects duplicate JSON object fields. Numeric input fields must be
+finite JSON numbers, not decimal strings. Derived decimal strings in contrast
+outputs are explanatory precision fields, not a new input type. If any needed
+numeric result or replay intermediate is not representable as a finite number,
+the utility fails closed (CLI exit 2), rather than emitting infinity or a
+partial effect estimate.
 
 ## 1. Compare two local SHAP records (shared reference)
 

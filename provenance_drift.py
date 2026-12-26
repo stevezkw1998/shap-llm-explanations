@@ -12,6 +12,26 @@ import re
 FACTORS = ('model', 'reference', 'evaluation')
 HEX64 = re.compile(r'[0-9a-f]{64}\Z')
 
+
+def _finite_number(value):
+    try:
+        return not isinstance(value, bool) and isinstance(value, Real) and isfinite(value)
+    except (OverflowError, TypeError, ValueError):
+        return False
+
+
+def _checked(value, context):
+    if not isfinite(value):
+        raise ValueError(f"non-finite or out-of-range {context}")
+    return value
+
+
+def _checked_sum(values, context):
+    try:
+        return _checked(fsum(values), context)
+    except (OverflowError, ValueError) as exc:
+        raise ValueError(f"non-finite or out-of-range {context}") from exc
+
 @dataclass(frozen=True)
 class Contract:
     """Exact comparison semantics, including feature order and explainer version."""
@@ -48,7 +68,7 @@ class Snapshot:
         if any(not isinstance(s, str) or not HEX64.fullmatch(s) for s in self.key):
             raise ValueError('canonical lowercase SHA256 identifiers required')
         values=tuple(self.values)
-        if len(values)!=len(self.contract.feature_ids) or any(isinstance(v,bool) or not isinstance(v,Real) or not isfinite(v) for v in values):
+        if len(values)!=len(self.contract.feature_ids) or any(not _finite_number(v) for v in values):
             raise ValueError('finite numeric metric vector must match ordered feature IDs')
         if self.contract.metric=='mean_abs_shap' and any(v<0 for v in values):
             raise ValueError('mean absolute SHAP cannot be negative')
@@ -80,7 +100,7 @@ def compare(old:Snapshot,new:Snapshot,replay=()):
         # outputs require a stronger contract and may not be safely deduplicated.
         if prev is not None and s.values!=prev: raise ValueError('conflicting metric vectors under identical provenance')
         cells[s.key]=s.values
-    delta=tuple(b-a for a,b in zip(old.values,new.values))
+    delta=tuple(_checked(b-a, "endpoint delta") for a,b in zip(old.values,new.values))
     missing=[tuple(FACTORS[i] for i in sorted(s)) for k,s in required.items() if k not in cells]
     result={'feature_ids':old.contract.feature_ids,'metric':old.contract.metric,'changed_artifacts':tuple(FACTORS[i] for i in active),'endpoint_delta':delta,'required_unique_cells':len(required),'observed_unique_cells':len(cells),'missing_factor_subsets':tuple(missing),'causal_diagnosis':False,'effect_convention':'factorial permutation-average marginal contrasts (descriptive; requires trusted replay)'}
     if missing:
@@ -94,17 +114,19 @@ def compare(old:Snapshot,new:Snapshot,replay=()):
         state=frozenset()
         for i in order:
             nxt=state|{i}
-            for j,(a,b) in enumerate(zip(g(state),g(nxt))): sums[i][j].append(b-a)
+            for j,(a,b) in enumerate(zip(g(state),g(nxt))): sums[i][j].append(_checked(b-a, "factor replay marginal contrast"))
             state=nxt
-    effects={f:tuple(fsum(v)/len(orders) for v in sums[i]) if i in sums else (0.0,)*d for i,f in enumerate(FACTORS)}
-    if not all(isclose(fsum(e[j] for e in effects.values()),delta[j],rel_tol=1e-9,abs_tol=1e-10) for j in range(d)):
-        raise ArithmeticError('factorial effects did not reconstruct observed delta')
+    # Divide before summing to avoid an avoidable overflow of the sum when the
+    # average itself is still well within the finite floating-point range.
+    effects={f:tuple(_checked_sum((x/len(orders) for x in v), "factor effect") for v in sums[i]) if i in sums else (0.0,)*d for i,f in enumerate(FACTORS)}
+    if not all(isclose(_checked_sum((e[j] for e in effects.values()), "factor-effect reconstruction"),delta[j],rel_tol=1e-9,abs_tol=1e-10) for j in range(d)):
+        raise ValueError('factorial effects did not reconstruct observed delta')
     # Explicit interaction convention: inclusion-exclusion over the old state.
     interactions={}
     for s in subsets:
         if len(s)<2: continue
         sub=[t for t in subsets if t<=s]
-        v=tuple(fsum(((-1)**(len(s)-len(t)))*g(t)[j] for t in sub) for j in range(d))
+        v=tuple(_checked_sum((((-1)**(len(s)-len(t)))*g(t)[j] for t in sub), "factor interaction") for j in range(d))
         interactions['+'.join(FACTORS[i] for i in sorted(s))]=v
     return dict(result,status='exact_replay',factor_effects=effects,interactions=interactions)
 

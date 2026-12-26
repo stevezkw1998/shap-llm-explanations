@@ -1,10 +1,10 @@
 """Compare complete local SHAP vectors without asserting an intervention effect."""
 from json import dumps
 from decimal import Decimal, localcontext
-from math import fsum, isclose
+from math import isclose
 import re
 
-from shap_narrative import finite, load_record, require_fields, rank, TOL
+from shap_narrative import finite, finite_sum, load_record, require_fields, rank, TOL
 
 HASH = re.compile(r'[0-9a-f]{64}\Z')
 
@@ -72,7 +72,11 @@ def contrast(old,new):
     for name in sorted(a):
         diff=float(diffs[name])
         deltas.append({'feature':name,'old_attribution':a[name],'new_attribution':b[name], 'attribution_delta':diff,'attribution_delta_decimal':str(diffs[name]),'delta_rank':1+sum(v.copy_abs()>diffs[name].copy_abs() for v in diffs.values()),'attribution_direction':_direction(diff),'old_rank':rank(a,name),'new_rank':rank(b,name), 'input_value_changed':(not _equal_input(old['observed_inputs'][name],new['observed_inputs'][name])) if known else None})
-    if not isclose(db+fsum(x['attribution_delta'] for x in deltas),dp,rel_tol=4*TOL,abs_tol=4*TOL):
+    delta_sum=finite_sum((x['attribution_delta'] for x in deltas), 'attribution delta sum')
+    reconstructed=db+delta_sum
+    if not finite(reconstructed):
+        raise ValueError('non-finite or out-of-range reconstructed delta')
+    if not isclose(reconstructed,dp,rel_tol=4*TOL,abs_tol=4*TOL):
         raise ValueError('delta reconstruction failed; use full-precision attributions')
     deltas.sort(key=lambda f:(diffs[f['feature']].copy_abs().copy_negate(),f['feature']))
     max_abs=max(v.copy_abs() for v in diffs.values()); max_pos=max(diffs.values()); min_neg=min(diffs.values())
@@ -80,7 +84,7 @@ def contrast(old,new):
     status='arithmetic_only' if changed else 'shared_reference_delta'
     return {'status':status,'target_id':old['target_id'],'unit':ar['unit'],'changed_context_fields':changed,
             'old_base':ar['base'],'new_base':br['base'],'base_delta':db,'base_delta_decimal':str(dbd),'old_prediction':ar['prediction'],'new_prediction':br['prediction'],'prediction_delta':dp,'prediction_delta_decimal':str(dpd),
-            'feature_deltas':deltas,'all_delta_sum':fsum(x['attribution_delta'] for x in deltas),'reconciliation_residual':float(residual),
+            'feature_deltas':deltas,'all_delta_sum':delta_sum,'reconciliation_residual':float(residual),
             'largest_absolute_shifts':extreme(max_abs,True),'strongest_positive_shifts':extreme(max_pos) if max_pos>0 else [],'strongest_negative_shifts':extreme(min_neg) if min_neg<0 else [],'scope':'Difference of two complete local attribution vectors. Not a paired-reference Shapley value or causal/counterfactual effect; changed input values and changed attributions are different facts.','causal':False}
 
 
