@@ -32,7 +32,11 @@ complete, canonical trusted artifacts and must establish that the scalar output
 unit and target are correct. The utility checks schema, additivity, identifier
 agreement and numerical reconciliation, not artifact authenticity or the SHAP
 algorithm itself. Do not pass private feature values just to use this helper;
-use `observed_inputs: null` if unavailable. Consistent feature IDs are required.
+use `observed_inputs: null` if unavailable. Consistent unique feature IDs are
+required. Contrast aligns the two vectors by name (not positional subtraction),
+so reordering the same unique IDs is harmless; duplicate names, missing IDs and
+changed feature sets are refused. In contrast, aggregate drift requires the same
+explicit ordered feature contract for every snapshot and replay cell.
 
 The ledger reports prediction and base differences; every signed feature
 attribution delta; magnitude ranks before/after and of the deltas, equal ties;

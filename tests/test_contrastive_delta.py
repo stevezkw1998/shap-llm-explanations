@@ -57,6 +57,20 @@ class ContrastTests(unittest.TestCase):
     def test_missing_inputs_unknown_and_reordered_features(self):
         a=fixture((1,-1));b=fixture((-.5,2),inputs=(1,3));b['record']['features'].reverse();r=contrast(a,b)
         self.assertEqual(r['status'],'shared_reference_delta');self.assertTrue(all(f['input_value_changed'] is None for f in r['feature_deltas']))
+    def test_feature_order_hazard_and_duplicate_refusal(self):
+        # Constructed values exhibiting the independently observed positional
+        # misalignment hazard. A reversed feature axis must align by unique IDs.
+        a=fixture();b=fixture();names=('cooling','load','speed');av=(14,2,0);bv=(13,3,8)
+        a['record']['features']=[{'name':k,'shap':v} for k,v in zip(names,av)];a['record']['prediction']=sum(av)
+        b['record']['features']=[{'name':k,'shap':v} for k,v in reversed(list(zip(names,bv)))];b['record']['prediction']=sum(bv)
+        naive=dict(zip(names,[v['shap']-u for v,u in zip(b['record']['features'],av)]))
+        self.assertEqual(naive,{'cooling':-6,'load':1,'speed':13})
+        result=contrast(a,b); self.assertEqual({f['feature']:f['attribution_delta'] for f in result['feature_deltas']},{'cooling':-1,'load':1,'speed':8})
+        dup=copy.deepcopy(b);dup['record']['features'][0]['name']='cooling'
+        with self.assertRaises(ValueError):contrast(a,dup)
+        missing=copy.deepcopy(b);missing['record']['prediction']-=missing['record']['features'].pop()['shap']
+        self.assertEqual(contrast(a,missing)['status'],'incompatible')
+
     def test_input_value_type_and_numeric_equivalence(self):
         r=contrast(fixture((1,1),inputs=(True,1)),fixture((1,1),inputs=(1,1.0)));d={f['feature']:f for f in r['feature_deltas']};self.assertTrue(d['x']['input_value_changed']);self.assertFalse(d['y']['input_value_changed'])
     def test_invalid_numeric_and_input_fields(self):
