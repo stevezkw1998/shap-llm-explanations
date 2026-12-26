@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Add optional local-only Python packaging and a `shap-narrative` console
+  entry point; preserve direct scripts, first-party imports, MIT license and
+  zero runtime dependencies. Add a read-only GitHub Actions unit-test workflow
+  for Python 3.9/3.12 that neither calls APIs nor installs a model.
+
 - Add `contrast` to produce signed, reconciled shared-reference SHAP attribution
   differences, ranks and explicit observed-input change flags. Changed context
   yields arithmetic-only output; incomparable target, unit, features or

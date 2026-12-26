@@ -18,6 +18,22 @@ python3 shap_narrative.py explain examples/record.json
 python3 -m unittest discover -s tests -v
 ```
 
+Alternatively, install this **development candidate from a local checkout**
+into a virtual environment (no runtime dependencies):
+
+```bash
+python -m pip install .
+shap-narrative explain examples/record.json
+shap-narrative --help
+```
+
+The distribution name is `stevezkw1998-shap-llm-explanations`; it is not
+published on PyPI. The optional entry point is equivalent to running
+`python shap_narrative.py` directly. The first-party Python APIs remain
+`shap_narrative.explain`, `shap_narrative.audit`,
+`contrastive_delta.contrast_document` and `provenance_drift.compare_document`.
+To avoid installing even build tools, use the direct-script Quick start above.
+
 The example is synthetic: a base output of -0.3 log-odds plus three
 attributions (+0.7, -0.2, +0.3) yields 0.5 log-odds. The deterministic
 narrative reports each direction, value and magnitude rank. The audit
