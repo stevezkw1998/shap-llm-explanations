@@ -10,6 +10,17 @@ preprint, its authorship, the four standard-library commands and the explanation
 schema are unchanged. None of the results measure the correctness of unrestricted
 prose, human understanding, physical feasibility or causal effects.
 
+## Choose a replay
+
+- [Binary XGBoost](XGBOOST.md) checks strict split equality, learned missing
+  directions and float32 accumulation on 288 held-out indices. It compares
+  early stopping and bound-based searches and includes total setup costs.
+  The general 30% warm speed criterion failed against the bounded control.
+- [sklearn classifiers and regressors](SKLEARN.md) cover three ensemble
+  families, short searches and the batch-size crossover for sensitivity grids.
+- [Prior methods](COMPARATORS.md) documents the objective and numerical
+  differences with CF-Maps, FACET and OCEAN.
+
 ## Reproduce the sklearn experiments
 
 From the project root on Linux x86-64 with Python 3.12, Make and a C++17

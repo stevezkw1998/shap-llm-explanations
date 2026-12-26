@@ -24,3 +24,24 @@
    strict-split binary XGBoost with a native oracle, default-direction
    missing-value paths, a nearest-first compiled control and startup costs.
    Keep solver speed separate from narrative fidelity.
+
+## 2026-12-26 · XGBoost and early termination
+
+- Froze [the protocol](XGB_PROTOCOL.md) before fitting the three new
+  domains. With 288 base indices, the 2,304 nearest or empty answers and
+  639,058 native check points agreed exactly. All nine numerical and
+  rejection test groups passed. The [results](XGBOOST.md) include the
+  prespecified failure against the strongest bounded direct traversal.
+- In a separate clean Python 3.12 environment installed from the optional
+  dependency pins, all six fitted-model hashes and all answer hashes
+  matched. Observed-arm savings against Bounded were +7.2%, +1.3% and
+  −9.1% in Banknote, Rice and HTRU2 order. The 100-query cost criterion
+  against Official passed again. Setup and timing varied appreciably.
+- Three Banknote test vectors had exact duplicates in the training data.
+  Recounting the remaining queries left the speed decision unchanged.
+  The main analysis keeps all prespecified rows. For future studies
+  group repeated feature vectors before splitting.
+- Prefer the simple bound for workloads dominated by empty answers.
+  A profile still provides the full set of reachable scores for auditing
+  questions about direction and range. Investigate which explanation
+  claims can actually be checked on independent native evidence.

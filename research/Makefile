@@ -10,3 +10,10 @@ interval_native.so: interval_native.cpp
 
 test: all
 	python3 -B -m unittest discover -s . -p 'test_*.py' -v
+
+xgb_slice.so: xgb_slice.cpp
+	$(CXX) $(CXXFLAGS) $(COMMON) $< -o $@
+
+.PHONY: xgb-test
+xgb-test: xgb_slice.so
+	python3 -B -m unittest discover -s xgb_tests -v
