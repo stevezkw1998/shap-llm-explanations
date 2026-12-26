@@ -17,6 +17,10 @@ for at least 0.6. Otherwise ask for at most 0.4. Keep empty results. The
 domain can include implausible values and excludes edits beyond the training
 range. The answer only describes a fitted classifier.
 
+See [input precision](NUMERICS.md) for the scalar and array
+requirements now applied by the public compiled query. The timings
+below were collected before that follow-up validation change.
+
 ## Algorithm and checks
 
 For a split on a fixed feature, follow the one branch determined by the

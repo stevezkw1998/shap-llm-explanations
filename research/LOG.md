@@ -127,3 +127,14 @@
   below a successful split was common on HTRU2. The quick native-only
   replay reproduced all format counts and the failed follow-up decision.
   Separate CPU tasks overlapped this correctness run.
+
+## 2026-12-26 · Guard against lossy query conversions
+
+- The [precision checks](NUMERICS.md) reproduced an integer bound
+  falling below the requested lower endpoint, an extended target
+  relaxing to the model score and a masked input exposing its hidden
+  value. Reject these inputs before any native comparison.
+- The model and answer digests matched on replays of both the 576
+  sklearn and 2,304 XGBoost native queries. A separate 384-query
+  generated matrix passed on 16 small models. No new speed results
+  were inferred from these checks.

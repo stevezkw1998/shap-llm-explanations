@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import unittest
+from fractions import Fraction
 
 import numpy as np
 import xgboost as xgb
@@ -139,6 +140,49 @@ class TestModel(unittest.TestCase):
                 self.snapshot.solve(x, 0, lo, hi, t, up)
         with self.assertRaises(ValueError):
             self.snapshot.solve(x, 0, 0, 1, 0.5, True, "typo")
+
+    def test_lossless_scalars(self):
+        x = np.zeros(4, np.float32)
+        for v in (
+            2**60 + 1,
+            np.uint64(2**60 + 1),
+            10**410,
+            np.timedelta64(0, "D"),
+            1.0e200,
+        ):
+            with self.subTest(value=v), self.assertRaises(ValueError):
+                self.snapshot.profile(x, 0, 0, v)
+            with self.subTest(value=v), self.assertRaises(ValueError):
+                self.snapshot.solve(x, 0, v, 2**61, 0, True)
+            with self.subTest(value=v), self.assertRaises(ValueError):
+                official(self.model, x, 0, v, 2**61, 0, True, self.g[0])
+        self.assertEqual(
+            self.snapshot.solve(
+                x, 0, np.uint64(2**60), 2**61, np.float32(0), True
+            ).value,
+            float(2**60),
+        )
+        for t in (Fraction(1, 3), Fraction(2**70 + 1, 2**70), np.bool_(True)):
+            with self.subTest(target=t), self.assertRaises(ValueError):
+                self.snapshot.solve(x, 0, 0, 1, t, True)
+
+    @unittest.skipUnless(np.finfo(np.longdouble).nmant > 52, "binary64 long double")
+    def test_extended_target_next_to_native_score(self):
+        x = np.ones((100, 1), np.float32)
+        m = fit(x, np.tile([0, 1], 50), rounds=1)
+        snap = Snapshot(m)
+        self.assertEqual(float(m.inplace_predict(x[:1])[0]), 0.5)
+        t = np.nextafter(np.longdouble(0.5), np.longdouble(1))
+        self.assertGreater(t, 0.5)
+        self.assertEqual(float(t), 0.5)
+        for mode in MODES:
+            with self.assertRaises(ValueError):
+                snap.solve(x[0], 0, 0, 2, t, True, mode)
+            self.assertEqual(
+                snap.solve(x[0], 0, 0, 2, np.longdouble(0.5), True, mode).value, 1.0
+            )
+        with self.assertRaises(ValueError):
+            official(m, x[0], 0, 0, 2, t, True, global_cuts(m)[0])
 
     def test_reject_model_variants(self):
         for args in (

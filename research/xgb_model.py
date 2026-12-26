@@ -10,13 +10,13 @@ import ctypes as c
 import hashlib
 import json
 import math
-import numbers
 from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
 import xgboost as xgb
 from measure import require
+from numeric_contract import bounds, probability
 from sklearn_slice import nearest, segment_reps
 
 VERSION = "3.1.3"
@@ -81,25 +81,12 @@ def check_context(x, j, width, lo, hi):
         math.isfinite(x[j]) and not np.isinf(x).any(),
         "Missing editable value or infinite input",
     )
-    for v in (lo, hi):
-        require(
-            isinstance(v, numbers.Real)
-            and not isinstance(v, (bool, np.bool_))
-            and math.isfinite(v)
-            and float(np.float32(v)) == float(v),
-            "Bounds must be finite float32 values",
-        )
-    require(float(lo) <= float(hi), "Bounds are reversed")
+    return bounds(lo, hi)
 
 
 def check_target(target, up):
-    require(
-        isinstance(target, numbers.Real)
-        and not isinstance(target, (bool, np.bool_))
-        and 0.0 <= float(target) <= 1.0
-        and type(up) is bool,
-        "Invalid probability or comparison",
-    )
+    require(type(up) is bool, "Invalid comparison")
+    return probability(target)
 
 
 def checked_model(booster):
@@ -241,8 +228,8 @@ def batch(booster, x, j, values):
 
 def official(booster, x, j, lo, hi, target, up, cuts):
     """Official predictor on all global cells, with cached cuts."""
-    check_context(x, j, booster.num_features(), lo, hi)
-    check_target(target, up)
+    lo, hi = check_context(x, j, booster.num_features(), lo, hi)
+    target = check_target(target, up)
     return _official(booster, x, j, lo, hi, target, up, cuts)
 
 
@@ -287,7 +274,7 @@ class Snapshot:
 
     def profile(self, x, j, lo, hi):
         """Return cell starts, native-order margins and class-1 probabilities."""
-        check_context(x, j, self.width, lo, hi)
+        lo, hi = check_context(x, j, self.width, lo, hi)
         capacity = 1 + len(self._nodes)
         out = np.empty((3, capacity), np.float32)
         n = lib.xq_profile(
@@ -303,8 +290,8 @@ class Snapshot:
         return tuple(a[:n].copy() for a in out)
 
     def solve(self, x, j, lo, hi, target, up, mode="ordered"):
-        check_context(x, j, self.width, lo, hi)
-        check_target(target, up)
+        lo, hi = check_context(x, j, self.width, lo, hi)
+        target = check_target(target, up)
         require(mode in MODES, "Unknown search method")
         out = NativeAnswer()
         status = lib.xq_solve(

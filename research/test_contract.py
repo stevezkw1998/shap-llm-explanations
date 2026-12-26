@@ -69,6 +69,41 @@ class Contract(unittest.TestCase):
             with self.assertRaises(ValueError):
                 solve(self.pm, self.x, 0, *bounds, 0.6, True, "compiled", None)
 
+    def test_lossless_scalar_contract(self):
+        def query(lo, hi, t):
+            return solve(self.pm, self.x, 0, lo, hi, t, True, "compiled", None)[0]
+
+        for v in (
+            2**60 + 1,
+            np.uint64(2**60 + 1),
+            10**410,
+            np.timedelta64(1, "D"),
+            np.bool_(False),
+            True,
+            1.0e200,
+        ):
+            with self.subTest(value=v), self.assertRaises(ValueError):
+                query(v, 2**61, 0.0)
+            with self.subTest(value=v), self.assertRaises(ValueError):
+                query(0, v, 0.0)
+        self.assertEqual(query(np.uint64(2**60), 2**61, np.float16(0)), float(2**60))
+        self.assertEqual(query(np.longdouble(0), np.float32(1), np.float64(0)), 0.0)
+        if np.finfo(np.longdouble).nmant > 52:
+            t = np.nextafter(np.longdouble(0.5), np.longdouble(1))
+            with self.assertRaises(ValueError):
+                query(0, 1, t)
+            with self.assertRaises(ValueError):
+                query(t, 1, 0)
+
+    def test_reject_masked_inputs(self):
+        masked = np.ma.array(self.x, mask=[False, True])
+        with self.assertRaises(ValueError):
+            solve(self.pm, masked, 0, 0, 1, 0.4, True, "compiled", None)
+        with self.assertRaises(ValueError):
+            self.pm.predict(self.x, 0, masked)
+        with self.assertRaises(ValueError):
+            self.pm.compile(self.x, np.timedelta64(0, "D"))
+
     def test_unsupported_models(self):
         for m in (
             DecisionTreeClassifier(),

@@ -106,7 +106,8 @@ class Prepared:
 
     def predict(self, x, j, vs):
         x = checked_context(x, j, self.width)
-        vs = np.require(vs, dtype=np.float32, requirements=["C", "A"])
+        require(not np.ma.isMaskedArray(vs), "Masked edits are unsupported")
+        vs = np.require(vs, dtype=np.float32, requirements=["C", "A", "E"])
         require(
             vs.ndim == 1 and 0 < len(vs) < 2**31 and np.isfinite(vs).all(),
             "Invalid edits",
@@ -144,7 +145,7 @@ class Prepared:
 
 def solve(pm, x, j, lo, hi, target, up, mode, gs):
     x = checked_context(x, j, pm.width)
-    checked_query(lo, hi, target, up)
+    lo, hi, target = checked_query(lo, hi, target, up)
     require(
         mode in ("compiled", "reachable", "global", "sklearn_low"), "Unknown method"
     )

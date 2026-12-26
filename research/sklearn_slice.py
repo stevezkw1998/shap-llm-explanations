@@ -9,6 +9,7 @@ from collections import defaultdict
 
 import numpy as np
 from measure import require
+from numeric_contract import bounds, probability
 from scipy.special import expit
 from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import (
@@ -47,13 +48,12 @@ def check_model(m):
 
 def checked_context(x, j, width):
     require(
-        isinstance(j, (int, np.integer))
-        and not isinstance(j, (bool, np.bool_))
+        (type(j) is int or (isinstance(j, np.integer) and j.dtype.kind in "iu"))
         and 0 <= j < width,
         "Invalid feature index",
     )
     require(
-        isinstance(x, np.ndarray)
+        type(x) is np.ndarray
         and x.shape == (width,)
         and x.dtype == np.float32
         and np.isfinite(x).all(),
@@ -63,25 +63,8 @@ def checked_context(x, j, width):
 
 
 def checked_query(lo, hi, target, up):
-    require(
-        all(
-            isinstance(a, (float, int, np.integer, np.floating))
-            and not isinstance(a, (bool, np.bool_))
-            and math.isfinite(a)
-            for a in (lo, hi, target)
-        ),
-        "Finite numeric bounds and target required",
-    )
-    require(
-        lo <= hi
-        and float(np.float32(lo)) == float(lo)
-        and float(np.float32(hi)) == float(hi),
-        "Ordered float32-representable bounds required",
-    )
-    require(
-        0 <= target <= 1 and isinstance(up, (bool, np.bool_)),
-        "Invalid probability or comparison",
-    )
+    require(isinstance(up, (bool, np.bool_)), "Invalid comparison")
+    return (*bounds(lo, hi), probability(target))
 
 
 def ticks(v):

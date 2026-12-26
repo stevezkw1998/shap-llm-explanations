@@ -69,6 +69,11 @@ upper limit for the final cell.
 
 ## Numerical contract
 
+The [scalar checks](NUMERICS.md) now reject lossy conversions before
+calling either the compiled kernels or the native control. The recorded
+times predate this change. All model and decision hashes were verified
+again with the tighter input checks.
+
 [The upstream prediction code](https://github.com/dmlc/xgboost/blob/v3.1.3/src/predictor/predict_fn.h#L18-L47)
 takes a strict left branch. Equality goes right. At a missing fixed coordinate
 it follows the stored default child. The editable coordinate needs a finite
