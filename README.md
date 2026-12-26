@@ -106,9 +106,10 @@ This is a **newly written independent companion starter**, not the historical
 experiment implementation or a reproduction of its reported narrative examples.
 The default test fixtures are invented, contain no patient, financial or
 other private records, and are not benchmark performance results. The optional
-Wine demo is a software smoke test on public non-personal data. This repository
-does not report a new LLM experiment, user study, clinical validation, or novel
-attribution estimator.
+Wine demo is a software smoke test on public non-personal data. The separate
+engineering benchmark section reports new, scoped LLM pilots; neither the
+software nor those pilots establishes human usability, clinical validation, or
+a novel attribution estimator.
 
 ## Reproducible engineering benchmarks
 
