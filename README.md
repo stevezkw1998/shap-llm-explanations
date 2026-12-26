@@ -143,6 +143,15 @@ pilots are not evidence of a novel attribution estimator, human usability, or
 clinical/financial effectiveness. No paid calls are made by the default smoke
 or dry-run commands.
 
+## Experimental model queries
+
+The [optional CPU research directory](research/README.md) tests what a fitted
+tree model predicts when one numerical input changes. It includes an independent
+native oracle, compiled controls, reproducible public-data experiments and
+[negative results](research/SKLEARN.md). The search answers a different question
+from the sign of a SHAP contribution. No changes to the four CLI commands or
+their dependencies are required.
+
 ## Useful next research directions
 
 - Evaluate evidence-grounded LLM narratives against a deterministic baseline

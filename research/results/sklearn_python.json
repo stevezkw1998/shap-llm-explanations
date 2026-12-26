@@ -1,0 +1,472 @@
+{
+  "datasets": {
+    "concrete": {
+      "archive_sha256": "dad85d14de8aee4e07479daa774e6b569a313715b71a3b92c95a07cf91c2c9a7",
+      "base_rows": 16,
+      "families": {
+        "ExtraTreesClassifier": {
+          "base_median_ms": 3.5576784999999997,
+          "cells": {
+            "compiled": 2841,
+            "global": 13856,
+            "reachable": 2841
+          },
+          "feasible": 2,
+          "fit_ms": 77.363036,
+          "flatten_ms": 0.0,
+          "global_setup_ms": 2.025828,
+          "max_abs_error": 7.771561172376096e-16,
+          "median_ms": {
+            "compiled": 1.9062625,
+            "global": 0.9329989999999999,
+            "reachable": 1.507125
+          },
+          "near_target_rechecks": {
+            "compiled": 0,
+            "global": 0,
+            "reachable": 0
+          },
+          "paired": {
+            "global": {
+              "median_saving": -1.087646728553613,
+              "row_cluster_percentile_95": [
+                -1.2099593629004757,
+                -0.9263066365206292
+              ],
+              "wins": 1
+            },
+            "reachable": {
+              "median_saving": -0.2566538850027317,
+              "row_cluster_percentile_95": [
+                -0.30258047288138246,
+                -0.2018931127794985
+              ],
+              "wins": 8
+            }
+          },
+          "queries": 64,
+          "tree_arrays_sha256": "c9ed6b799df7f896fe99640aa73200e97e43ecf8366401894ac00db4591bb417"
+        },
+        "GradientBoostingClassifier": {
+          "base_median_ms": 0.2116255,
+          "cells": {
+            "compiled": 1367,
+            "global": 8688,
+            "reachable": 1367
+          },
+          "feasible": 13,
+          "fit_ms": 252.111052,
+          "flatten_ms": 0.0,
+          "global_setup_ms": 27.377976,
+          "max_abs_error": 6.106226635438361e-16,
+          "median_ms": {
+            "compiled": 1.4389180000000001,
+            "global": 0.4987745,
+            "reachable": 1.3810660000000001
+          },
+          "near_target_rechecks": {
+            "compiled": 0,
+            "global": 0,
+            "reachable": 0
+          },
+          "paired": {
+            "global": {
+              "median_saving": -1.852277122307472,
+              "row_cluster_percentile_95": [
+                -1.9285002351029643,
+                -1.7598480132700607
+              ],
+              "wins": 0
+            },
+            "reachable": {
+              "median_saving": -0.05123100831425398,
+              "row_cluster_percentile_95": [
+                -0.08484762339773799,
+                -0.039918218379367716
+              ],
+              "wins": 24
+            }
+          },
+          "queries": 64,
+          "tree_arrays_sha256": "f701d2f9aedebcecd8e86e8f7a548596ed42a9f71df67399d33b55900b9d5080"
+        },
+        "RandomForestClassifier": {
+          "base_median_ms": 4.6338165,
+          "cells": {
+            "compiled": 2461,
+            "global": 12784,
+            "reachable": 2461
+          },
+          "feasible": 3,
+          "fit_ms": 155.805612,
+          "flatten_ms": 0.0,
+          "global_setup_ms": 3.837913,
+          "max_abs_error": 5.551115123125783e-16,
+          "median_ms": {
+            "compiled": 2.644353,
+            "global": 1.040022,
+            "reachable": 1.795179
+          },
+          "near_target_rechecks": {
+            "compiled": 0,
+            "global": 0,
+            "reachable": 0
+          },
+          "paired": {
+            "global": {
+              "median_saving": -1.3145899973284152,
+              "row_cluster_percentile_95": [
+                -1.5620552176563605,
+                -1.0787198076806097
+              ],
+              "wins": 1
+            },
+            "reachable": {
+              "median_saving": -0.3776356639667734,
+              "row_cluster_percentile_95": [
+                -0.4890555586444507,
+                -0.24947616675191217
+              ],
+              "wins": 13
+            }
+          },
+          "queries": 64,
+          "tree_arrays_sha256": "984b5753398bb1ab0087175e6b780791b4b3bf93ac9ebc9262d79d09c4039a77"
+        }
+      },
+      "features": [
+        3,
+        5,
+        2,
+        6
+      ],
+      "label_threshold": 33.74295544,
+      "test": 258,
+      "train": 772
+    },
+    "energy": {
+      "archive_sha256": "2fccf354445d886e7917620b0195db1f3e3e34d5a067a93b844694a4c561255a",
+      "base_rows": 16,
+      "families": {
+        "ExtraTreesClassifier": {
+          "base_median_ms": 4.6893595,
+          "cells": {
+            "compiled": 1025,
+            "global": 6832,
+            "reachable": 1025
+          },
+          "feasible": 0,
+          "fit_ms": 354.010401,
+          "flatten_ms": 0.0,
+          "global_setup_ms": 1.337706,
+          "max_abs_error": 6.661338147750939e-16,
+          "median_ms": {
+            "compiled": 1.8456145,
+            "global": 0.7193404999999999,
+            "reachable": 1.4202325
+          },
+          "near_target_rechecks": {
+            "compiled": 0,
+            "global": 0,
+            "reachable": 0
+          },
+          "paired": {
+            "global": {
+              "median_saving": -1.594328167846112,
+              "row_cluster_percentile_95": [
+                -1.940945161639628,
+                -1.185800746220956
+              ],
+              "wins": 1
+            },
+            "reachable": {
+              "median_saving": -0.2414674252085307,
+              "row_cluster_percentile_95": [
+                -0.366200416598774,
+                -0.11869026083038725
+              ],
+              "wins": 17
+            }
+          },
+          "queries": 64,
+          "tree_arrays_sha256": "dcc13a0f763aec9c5d0ad2d9430ff2729c0cb626d2244f30d61d47060415ac6b"
+        },
+        "GradientBoostingClassifier": {
+          "base_median_ms": 0.1756165,
+          "cells": {
+            "compiled": 770,
+            "global": 6768,
+            "reachable": 770
+          },
+          "feasible": 8,
+          "fit_ms": 14330.343145,
+          "flatten_ms": 0.0,
+          "global_setup_ms": 4.238427,
+          "max_abs_error": 3.3306690738754696e-16,
+          "median_ms": {
+            "compiled": 1.586738,
+            "global": 0.5064015,
+            "reachable": 1.4794304999999999
+          },
+          "near_target_rechecks": {
+            "compiled": 0,
+            "global": 0,
+            "reachable": 0
+          },
+          "paired": {
+            "global": {
+              "median_saving": -1.9761851416763516,
+              "row_cluster_percentile_95": [
+                -2.447187365885566,
+                -1.802904687740729
+              ],
+              "wins": 0
+            },
+            "reachable": {
+              "median_saving": -0.02769123190913736,
+              "row_cluster_percentile_95": [
+                -0.12829895079452558,
+                0.044789793457617466
+              ],
+              "wins": 27
+            }
+          },
+          "queries": 64,
+          "tree_arrays_sha256": "5729d4e0071c7fdb74c9a323db9baed966b9fcb72419f74faffe97433a5ba53d"
+        },
+        "RandomForestClassifier": {
+          "base_median_ms": 4.4882480000000005,
+          "cells": {
+            "compiled": 915,
+            "global": 7104,
+            "reachable": 915
+          },
+          "feasible": 0,
+          "fit_ms": 1880.633539,
+          "flatten_ms": 0.0,
+          "global_setup_ms": 4.423177,
+          "max_abs_error": 5.551115123125783e-16,
+          "median_ms": {
+            "compiled": 1.822261,
+            "global": 0.7244785,
+            "reachable": 1.6492245
+          },
+          "near_target_rechecks": {
+            "compiled": 0,
+            "global": 0,
+            "reachable": 0
+          },
+          "paired": {
+            "global": {
+              "median_saving": -1.4840203568246628,
+              "row_cluster_percentile_95": [
+                -1.8392120887276322,
+                -1.3349718229796368
+              ],
+              "wins": 2
+            },
+            "reachable": {
+              "median_saving": -0.15681315189822698,
+              "row_cluster_percentile_95": [
+                -0.34522538204882885,
+                0.01877895993370693
+              ],
+              "wins": 27
+            }
+          },
+          "queries": 64,
+          "tree_arrays_sha256": "99494c7a951b74d4d7d0f1b1dba4092a42b44c0ce332cb02e8852549a9d82782"
+        }
+      },
+      "features": [
+        26,
+        11,
+        12,
+        10
+      ],
+      "label_threshold": 60.0,
+      "test": 4934,
+      "train": 14801
+    },
+    "wine-red": {
+      "archive_sha256": "3ed56667f4b828242bd732d7d1dd7f2861e54432239d7fa63877014cbb0304d4",
+      "base_rows": 16,
+      "families": {
+        "ExtraTreesClassifier": {
+          "base_median_ms": 3.5236345,
+          "cells": {
+            "compiled": 2747,
+            "global": 11872,
+            "reachable": 2747
+          },
+          "feasible": 9,
+          "fit_ms": 81.401864,
+          "flatten_ms": 0.0,
+          "global_setup_ms": 1.948442,
+          "max_abs_error": 6.661338147750939e-16,
+          "median_ms": {
+            "compiled": 1.8275934999999999,
+            "global": 0.8167105,
+            "reachable": 1.4991685
+          },
+          "near_target_rechecks": {
+            "compiled": 0,
+            "global": 0,
+            "reachable": 0
+          },
+          "paired": {
+            "global": {
+              "median_saving": -1.2586378556925057,
+              "row_cluster_percentile_95": [
+                -1.5023275176383128,
+                -1.1430625692558851
+              ],
+              "wins": 1
+            },
+            "reachable": {
+              "median_saving": -0.2572628662267181,
+              "row_cluster_percentile_95": [
+                -0.34371045001681044,
+                -0.1814133291689055
+              ],
+              "wins": 14
+            }
+          },
+          "queries": 64,
+          "tree_arrays_sha256": "f898a624b0d8a4156e9cc34a9aff08f5b940c6cc93355274780240651635f950"
+        },
+        "GradientBoostingClassifier": {
+          "base_median_ms": 0.2339625,
+          "cells": {
+            "compiled": 1424,
+            "global": 6768,
+            "reachable": 1424
+          },
+          "feasible": 20,
+          "fit_ms": 502.923544,
+          "flatten_ms": 0.0,
+          "global_setup_ms": 2.922846,
+          "max_abs_error": 3.3306690738754696e-16,
+          "median_ms": {
+            "compiled": 2.0778765000000003,
+            "global": 0.4794635,
+            "reachable": 1.9013815
+          },
+          "near_target_rechecks": {
+            "compiled": 0,
+            "global": 0,
+            "reachable": 0
+          },
+          "paired": {
+            "global": {
+              "median_saving": -3.193382244055886,
+              "row_cluster_percentile_95": [
+                -3.6821097746309848,
+                -2.8179251102563576
+              ],
+              "wins": 0
+            },
+            "reachable": {
+              "median_saving": -0.0908265119929168,
+              "row_cluster_percentile_95": [
+                -0.2344745168746173,
+                -0.0347568733584569
+              ],
+              "wins": 22
+            }
+          },
+          "queries": 64,
+          "tree_arrays_sha256": "12c4d5fcd7d497b680570b74763bb1a3f874b28735d6af674df37dedeec858c7"
+        },
+        "RandomForestClassifier": {
+          "base_median_ms": 4.2242105,
+          "cells": {
+            "compiled": 1536,
+            "global": 6032,
+            "reachable": 1536
+          },
+          "feasible": 12,
+          "fit_ms": 148.430473,
+          "flatten_ms": 0.0,
+          "global_setup_ms": 2.72854,
+          "max_abs_error": 3.3306690738754696e-16,
+          "median_ms": {
+            "compiled": 2.4323385,
+            "global": 0.6208005000000001,
+            "reachable": 2.0374030000000003
+          },
+          "near_target_rechecks": {
+            "compiled": 0,
+            "global": 0,
+            "reachable": 0
+          },
+          "paired": {
+            "global": {
+              "median_saving": -2.2859556071364704,
+              "row_cluster_percentile_95": [
+                -3.0080154104837,
+                -2.1169787829234523
+              ],
+              "wins": 2
+            },
+            "reachable": {
+              "median_saving": -0.2918721363758059,
+              "row_cluster_percentile_95": [
+                -0.3723331420344136,
+                -0.22703146884979686
+              ],
+              "wins": 19
+            }
+          },
+          "queries": 64,
+          "tree_arrays_sha256": "59aa25eb4189831d6005d7710d9b75bc40143ad22d905711e8c3469e60aaf780"
+        }
+      },
+      "features": [
+        10,
+        8,
+        4,
+        9
+      ],
+      "label_threshold": 6.0,
+      "test": 400,
+      "train": 1199
+    }
+  },
+  "environment": {
+    "architecture": "x86_64",
+    "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "platform": "Linux",
+    "python": "3.12.16",
+    "scikit_learn": "1.8.0",
+    "scipy": "1.17.0",
+    "threads": {
+      "MKL_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "seeds_and_sizes": {
+    "depth": 6,
+    "features": 771,
+    "model": 20261226,
+    "order": 778,
+    "rows": 6221,
+    "split": 92814,
+    "trees": 64
+  },
+  "totals": {
+    "base_rows": 48,
+    "choices_sha256": "f82bb6aefd514dd39a7d5cc3778a2efebc17a537b657b53fec91318d22c17d3a",
+    "feasible": 67,
+    "global_cells": 80704,
+    "max_abs_error": 7.771561172376096e-16,
+    "oracle_points": 240314,
+    "queries": 576,
+    "reachable_cells": 15086
+  },
+  "trial": "python"
+}

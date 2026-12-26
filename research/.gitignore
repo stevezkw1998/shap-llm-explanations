@@ -1,0 +1,8 @@
+*.so
+*.o
+*.dylib
+.cache/
+*.tmp
+*.prof
+.venv/
+report.local.json
