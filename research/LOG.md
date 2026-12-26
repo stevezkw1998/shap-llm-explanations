@@ -168,3 +168,17 @@
   control had no errors on the histogram boosters. Adjacent probes
   were suboptimal at 22 booster targets. These are counts on reused
   models and critical score levels, not independent cases or user risks.
+
+## 2026-12-26 · Reproduction checks
+
+- Added a [standard-library check](verify_results.py) of public
+  summary bytes, selected arithmetic, plan digests and model reuse.
+  Its tests alter plans, counts and identities after loading to
+  distinguish byte checks from consistency checks. It never downloads
+  or refits a model.
+- Added `make core-test` and `make test-all`. The latter includes
+  the external controls requiring CPU PyTorch. A separate Linux build
+  with GCC address and undefined-behavior sanitizers, libstdc++ assertions
+  and leak detection disabled passed 74 generated tests in the classifier,
+  evidence, contrast, display and support suites. This check concerns
+  the exercised paths only.

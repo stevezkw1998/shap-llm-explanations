@@ -10,6 +10,23 @@ preprint, its authorship, the four standard-library commands and the explanation
 schema are unchanged. None of the results measure the correctness of unrestricted
 prose, human understanding, physical feasibility or causal effects.
 
+## Check the published numbers without installing packages
+
+From the repository root, run this command in a clean checkout.
+
+```bash
+python3 -I -S -B research/verify_results.py
+```
+
+It uses the standard library to check 13 summary files, seven plan
+digests, external source revisions, selected counts and model identities
+shared across studies. It takes no input data and makes no network calls.
+The pinned bytes correspond to the repository's LF line endings. A
+mismatch exits with an error. These checks catch inconsistent packaging
+or arithmetic. They cannot authenticate a checkout or substitute for
+refitting and rescoring the models. Use the individual replay commands
+for that.
+
 ## Choose a replay
 
 - [Test which edits have a training value](SUPPORT.md) across two model
@@ -36,6 +53,37 @@ prose, human understanding, physical feasibility or causal effects.
   The results separate the meaning of a claim from the model's response.
 - [Prior methods](COMPARATORS.md) documents the objective and numerical
   differences with CF-Maps, FACET and OCEAN.
+
+## Run the offline test suites
+
+Inside `research/`, `make summary-test` checks the dependency-free
+entry point and exercises deliberate inconsistencies. To test all local
+model queries with generated fixtures, install the optional packages
+on Linux x86-64 with Python 3.12, Make and a C++17 compiler. Run these
+commands inside `research/`.
+
+```bash
+python3.12 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -r xgb-requirements.txt
+python3 -m pip install --no-deps ..
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+make core-test
+```
+
+The separate [external test suite](EXTERNAL.md) needs PyYAML and
+CPU PyTorch. To include it, extend the same environment as follows.
+
+```bash
+python3 -m pip install -r fax-requirements.txt
+python3 -m pip install --no-deps --index-url https://download.pytorch.org/whl/cpu torch==2.9.1+cpu
+python3 -m pip check
+make test-all
+```
+
+Neither target downloads data or makes model API calls. Run the
+repository's original tests separately from the project root with
+`python3 -B -m unittest discover -s tests -v`.
 
 ## Reproduce the sklearn experiments
 

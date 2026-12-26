@@ -37,3 +37,14 @@ display-test: xgb_slice.so
 .PHONY: support-test
 support-test: interval_native.so xgb_slice.so
 	python3 -B -m unittest discover -s support_tests -v
+
+.PHONY: verify summary-test core-test test-all
+verify:
+	python3 -I -S -B verify_results.py
+
+summary-test: verify
+	python3 -B -m unittest discover -s summary_tests -v
+
+core-test: summary-test test xgb-test evidence-test contrast-test display-test support-test
+
+test-all: core-test external-test

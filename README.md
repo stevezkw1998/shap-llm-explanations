@@ -145,6 +145,14 @@ or dry-run commands.
 
 ## Experimental model queries
 
+Check the [research summaries](research/README.md) offline with the
+standard library. The command verifies file digests and selected
+counts. The linked experiments include the separate model replays.
+
+```bash
+python3 -I -S -B research/verify_results.py
+```
+
 The [optional CPU research directory](research/README.md) tests what a fitted
 tree model predicts when one numerical input changes. It includes an independent
 native oracle, compiled controls, reproducible public-data experiments and
