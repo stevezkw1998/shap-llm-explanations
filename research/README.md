@@ -12,6 +12,9 @@ prose, human understanding, physical feasibility or causal effects.
 
 ## Choose a replay
 
+- [Verify the printed coordinate](DISPLAY.md) against the actual model.
+  Six significant digits lost the requested score on 513 of 845 answers.
+  A shorter replay checks the mechanism without enumerating the full grid.
 - [Check one explanation and its nearest edit](CONTRAST.md) with a local
   command. It recomputes the native answer and uses the existing v2 contrast
   to distinguish changed inputs from changed attributions.

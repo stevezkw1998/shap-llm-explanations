@@ -29,3 +29,7 @@ evidence-test: xgb_slice.so
 .PHONY: contrast-test
 contrast-test: xgb_slice.so
 	PYTHONPATH=.. python3 -B -m unittest discover -s contrast_tests -v
+
+.PHONY: display-test
+display-test: xgb_slice.so
+	python3 -B -m unittest discover -s display_tests -v

@@ -107,3 +107,23 @@
   paraphrases. CLI tests on a real steel case confirmed display and
   JSON round-trip agreement and rejection of a different case, edited
   text and an out-of-range index.
+
+## 2026-12-26 · Re-entering a displayed coordinate
+
+- Locked the [display design](DISPLAY_PROTOCOL.md) before using
+  another 192 distinct rows per domain on the observed XGBoost fits.
+  The [continuous and fixed-place checks](DISPLAY.md) agreed with the
+  independent native references for 3,648 searches, including 2,803
+  continuous empty sets. The grid reference scored 480,680,256 edits.
+- Six significant digits invalidated 513 of 845 solutions. The simple
+  NumPy float32 string and nine and seventeen significant digits all
+  round-tripped. Restricting the answer to hundredths restored 372 of
+  375 ordinary two-decimal formatting failures. Three Rice queries
+  had no feasible hundredth. A further three had a solution that
+  the two-probe control missed. The advantage criterion failed.
+- All 143 Banknote failures at six digits returned to an exact split.
+  The [follow-up hypothesis](DISPLAY_BOUNDARY_PLAN.md) failed on both
+  remaining domains, with only 40/200 and 0/170 exact returns. Printing
+  below a successful split was common on HTRU2. The quick native-only
+  replay reproduced all format counts and the failed follow-up decision.
+  Separate CPU tasks overlapped this correctness run.
