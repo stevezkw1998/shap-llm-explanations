@@ -1,0 +1,9 @@
+generated/
+__pycache__/
+.venv/
+*.zip
+*.jsonl
+*.log
+*.pkl
+*.pickle
+.env

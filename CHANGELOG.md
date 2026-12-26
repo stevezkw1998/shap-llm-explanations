@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Add `benchmarks/` with two explicitly qualified contrast/analyst-query
+  reproducibility pilots, public dataset citations, fixed holdout indices,
+  synthetic prompts, objective scoring and aggregate results. No raw API
+  logs, data, model weights or credentials. Optional inference defaults to
+  dry-run and rejects unrecognized request fields, excessive or duplicate
+  jobs and non-finite/insufficient budget; the reserve is a local estimate
+  and not a guaranteed provider billing cap.
+
 - Add optional local-only Python packaging and a `shap-narrative` console
   entry point; preserve direct scripts, first-party imports, MIT license and
   zero runtime dependencies. Add a read-only GitHub Actions unit-test workflow

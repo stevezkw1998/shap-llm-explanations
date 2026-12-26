@@ -110,6 +110,29 @@ Wine demo is a software smoke test on public non-personal data. This repository
 does not report a new LLM experiment, user study, clinical validation, or novel
 attribution estimator.
 
+## Reproducible engineering benchmarks
+
+The [benchmark bundle](benchmarks/README.md) contains code, pinned dependency
+versions, public Wine/Wine Quality dataset provenance, fixed holdout indices,
+synthetic prompt samples, offline objective scoring, qualified aggregate
+results, and a standard-library-only smoke test:
+
+```bash
+cd benchmarks
+python3 smoke.py
+python3 api_runner.py --plan sample_prompts.json  # dry run only; no keys or API
+```
+
+The reconstruction was separately verified against the original 30 contrastive
+cases and 48 analyst-query prompts and gold answers on the pinned Linux setup.
+The original model-response transcripts are not included and model outputs are
+not guaranteed to repeat; exact numerical regeneration may depend on platform
+and dependency versions. At the higher output cap, the direct-vs-ledger accuracy
+gap largely disappeared; the ledger explicitly supplies computed facts. These
+pilots are not evidence of a novel attribution estimator, human usability, or
+clinical/financial effectiveness. No paid calls are made by the default smoke
+or dry-run commands.
+
 ## Useful next research directions
 
 - Evaluate evidence-grounded LLM narratives against a deterministic baseline

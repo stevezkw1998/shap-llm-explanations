@@ -1,0 +1,37 @@
+{
+  "comparative": {
+    "real_source_pairs": 24,
+    "synthetic_controls": 6,
+    "deterministic_objective": {"correct": 30, "n": 30, "api_calls": 0},
+    "negative_answer_mutation_controls_rejected": 242,
+    "cap_1024": {
+      "raw": {"attempt":30,"completed":10,"objective_correct":10,"joint_correct":10,"input_tokens":21114,"output_tokens":25715,"reasoning_tokens":18462,"adjusted_estimate_usd":0.0149689},
+      "ledger": {"attempt":30,"completed":30,"objective_correct":30,"joint_correct":30,"input_tokens":30135,"output_tokens":11410,"reasoning_tokens":2155,"adjusted_estimate_usd":0.009369},
+      "paired_joint": {"both":10,"ledger_only":20,"raw_only":0,"both_fail":0,"exact_descriptive_p":0.0000019073486328125},
+      "notes": "20 raw failures max_output_tokens; raw completed conditional objective 10/10. Ledger has 26020 30m cache write tokens. 40/40 returned explanations passed blinded audit."
+    },
+    "cap_4096_posthoc": {
+      "raw":{"attempt":30,"completed":30,"objective_correct":29,"prose_correct":29,"joint_correct":28,"input_tokens":21114,"output_tokens":28029,"reasoning_tokens":18330,"uncached_estimate_usd":0.0161259,"adjusted_estimate_usd":0.0161259},
+      "ledger":{"attempt":30,"completed":30,"objective_correct":30,"prose_correct":30,"joint_correct":30,"input_tokens":30135,"output_tokens":11285,"reasoning_tokens":2030,"uncached_estimate_usd":0.008656,"adjusted_estimate_usd":0.0063142},
+      "paired_joint":{"both":28,"ledger_only":2,"raw_only":0,"both_fail":0,"exact_descriptive_p":0.5},
+      "notes":"Repeat on identical cases; ledger 26020 cache reads. One raw overinclusive largest-B-absolute feature list; one raw sign-misleading narrative despite correct numeric JSON. Exact precomputed ledger supplies required answers, not a novel attribution method."
+    }
+  },
+  "semantic":{
+    "actual_public_model_pairs":4,
+    "synthetic_pairs":2,
+    "query_count":48,
+    "explicit_intents":36,
+    "ambiguous_clarify_policy":12,
+    "intent_correct":48,
+    "strict_objective_correct":45,
+    "factual_after_benign_format_diagnostic":48,
+    "causal_reject_correct":6,
+    "all_completed":48,
+    "input_tokens":35748,
+    "output_tokens":4024,
+    "reasoning_tokens":1902,
+    "adjusted_estimate_usd":0.0055868,
+    "notes":"Three changed-input feature lists embellished with correct old/new values; exact schema rejects them, facts correct upon separate diagnostic. Intent routing used explicit candidate facts supplied, not unsupervised intent discovery."
+  }
+}
