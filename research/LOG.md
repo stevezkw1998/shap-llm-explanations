@@ -66,3 +66,24 @@
   Next, test which score claims an actual attribution workflow can support
   on fresh domains. Preserve the distinction between a correct contribution
   and any interpretation about what an edit will achieve.
+
+## 2026-12-26 · From attributions to observed edits
+
+- Froze the [design](EVIDENCE_PROTOCOL.md) before fitting steel, bean
+  and satellite tasks. Removed 68 redundant bean rows. No exact input
+  vector crossed a training/test boundary. The three new fits supplied
+  1,152 cases and 30,336 feature attributions through the companion.
+  [All deterministic checks](EVIDENCE.md) passed on the first full run.
+- The top absolute attribution missed 126/253, 9/120 and 18/35 feasible
+  cases respectively. The last domain had too few feasible rows to
+  qualify. The ranking discrepancy criterion failed. This does not imply
+  an error in the underlying attributions.
+- The grid found feasible edits on 407/408 rows that had one. It returned
+  only 100 exact optima. On beans, most differences were small. All
+  68,089,728 profile probes matched the predictor. Both complete searches
+  matched 29,568 per-feature answers. The performance
+  gate against compressed native evaluation failed.
+- Test an additional consequence of a real edit with the original v2
+  shared-reference contrast. When only one input changes, determine
+  whether attribution changes on other features materially affect the
+  arithmetic. Use unused holdouts and an additive stump control.

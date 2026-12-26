@@ -21,3 +21,7 @@ xgb-test: xgb_slice.so
 .PHONY: external-test
 external-test: interval_native.so
 	python3 -B -m unittest discover -s external_tests -v
+
+.PHONY: evidence-test
+evidence-test: xgb_slice.so
+	PYTHONPATH=.. python3 -B -m unittest discover -s evidence_tests -v

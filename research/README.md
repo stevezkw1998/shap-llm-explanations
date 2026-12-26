@@ -12,6 +12,9 @@ prose, human understanding, physical feasibility or causal effects.
 
 ## Choose a replay
 
+- [From SHAP ranking to an observed edit](EVIDENCE.md) tests the existing
+  v2 adapter against independent tree-path contributions. An inexpensive
+  grid often finds an edit but can miss the nearest observed value.
 - [Binary XGBoost](XGBOOST.md) checks strict split equality, learned missing
   directions and float32 accumulation on 288 held-out indices. It compares
   early stopping and bound-based searches and includes total setup costs.

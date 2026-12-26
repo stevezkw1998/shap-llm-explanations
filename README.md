@@ -152,7 +152,10 @@ native oracle, compiled controls, reproducible public-data experiments and
 checks numerical boundaries, missing values and end-to-end costs.
 [Three external pilots](research/EXTERNAL.md) illustrate why an attribution,
 a model response to an edit and the wording of a narrative need separate
-checks. The four CLI commands retain their original dependencies.
+checks. A [three-domain comparison](research/EVIDENCE.md) links this
+question to the v2 adapter and checks every feature contribution against
+an independent calculation. The four CLI commands retain their original
+dependencies.
 
 ## Useful next research directions
 
