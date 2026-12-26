@@ -25,3 +25,7 @@ external-test: interval_native.so
 .PHONY: evidence-test
 evidence-test: xgb_slice.so
 	PYTHONPATH=.. python3 -B -m unittest discover -s evidence_tests -v
+
+.PHONY: contrast-test
+contrast-test: xgb_slice.so
+	PYTHONPATH=.. python3 -B -m unittest discover -s contrast_tests -v

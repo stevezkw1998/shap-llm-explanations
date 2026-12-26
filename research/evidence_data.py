@@ -46,6 +46,7 @@ CONFIG = {
 }
 ROUNDS = 96
 COUNT = 384
+FOLLOWUP_COUNT = 96
 
 
 @dataclass(frozen=True)
@@ -133,7 +134,8 @@ def matrix(name, archive):
     )
 
 
-def load(name, download=False):
+def load(name, download=False, *, followup=False):
+    require(type(followup) is bool)
     url, size, sha, target = SOURCES[name]
     raw = checked_file(DATA / (name + ".zip"), UCI + url, size, sha, download=download)
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
@@ -159,6 +161,16 @@ def load(name, download=False):
         te, ye = te[keep], ye[keep]
     require(keys(tr).isdisjoint(keys(te)))
     picks = np.random.default_rng(82012).choice(len(te), COUNT, replace=False)
+    if followup:
+        remaining = np.setdiff1d(np.arange(len(te)), picks)
+        next_picks = np.random.default_rng(82016).choice(
+            remaining, FOLLOWUP_COUNT, replace=False
+        )
+        require(keys(te[picks]).isdisjoint(keys(te[next_picks])))
+        splits.update(
+            previous_evaluation_sha256=digest(te[picks], ye[picks]), previous_overlap=0
+        )
+        picks = next_picks
     splits.update(
         train=len(tr),
         test=len(te),

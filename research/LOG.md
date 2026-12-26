@@ -87,3 +87,23 @@
   shared-reference contrast. When only one input changes, determine
   whether attribution changes on other features materially affect the
   arithmetic. Use unused holdouts and an additive stump control.
+
+## 2026-12-26 · Additional rows and a local evidence report
+
+- A fresh Python environment installed from a clean replay of the
+  preceding patch reproduced all model, attribution and decision hashes
+  on the original 1,152 rows. The [timing sensitivity](EVIDENCE.md)
+  did not change the cost decision.
+- Before examining another 96 rows per domain, froze the
+  [contrast protocol](CONTRAST_PROTOCOL.md). The same depth-five
+  models yielded 105 feasible cases among the 288 new rows. The
+  [primary criterion](CONTRAST.md) failed. A secondary grid edit
+  crosses the bean threshold and illustrates sensitivity to the
+  choice of edit. Fixed terms never moved in the stump control.
+- Implemented a checked report linking the actual v2 adapter and
+  shared-reference contrast with exhaustive native replay. All 288
+  reports matched the reference. The checker rejected 3,090 deliberate
+  changes. These checks require deterministic wording and do not judge
+  paraphrases. CLI tests on a real steel case confirmed display and
+  JSON round-trip agreement and rejection of a different case, edited
+  text and an out-of-range index.

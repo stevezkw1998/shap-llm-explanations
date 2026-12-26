@@ -145,6 +145,17 @@ cover each 384-row dataset and include Python overhead.
 | Bean | 267.31 | 127.98 | 376.31 | 244.50 | 302.52 |
 | Landsat | 164.34 | 147.29 | 776.68 | 345.52 | 11.99 |
 
+### Independent environment replay
+
+Reapplying the patch in a separate clone and creating a fresh environment
+reproduced all three fits, source and reference identities, snapshots,
+per-feature decisions and count summaries. The paired warm savings in
+steel, bean and satellite order were 26.5%, 53.4% and 30.1%. Profile and
+Compressed totals at 100 rows were 268.53 / 356.77, 190.32 / 230.71 and
+200.89 / 266.61 milliseconds respectively. The satellite total ordering
+reversed on repetition. Steel remained below the warm criterion, so the
+overall speed decision did not change.
+
 ## Reproduce
 
 Use Python 3.12, Linux x86-64, a C++17 compiler and the pinned optional

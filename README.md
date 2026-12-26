@@ -154,8 +154,10 @@ checks numerical boundaries, missing values and end-to-end costs.
 a model response to an edit and the wording of a narrative need separate
 checks. A [three-domain comparison](research/EVIDENCE.md) links this
 question to the v2 adapter and checks every feature contribution against
-an independent calculation. The four CLI commands retain their original
-dependencies.
+an independent calculation. A [checked local report](research/CONTRAST.md)
+replays one available edit or confirms that none qualifies, then shows how
+attributions on unchanged inputs can move. The original four CLI commands
+retain their existing dependencies.
 
 ## Useful next research directions
 

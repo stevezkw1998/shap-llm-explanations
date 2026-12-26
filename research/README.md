@@ -12,6 +12,9 @@ prose, human understanding, physical feasibility or causal effects.
 
 ## Choose a replay
 
+- [Check one explanation and its nearest edit](CONTRAST.md) with a local
+  command. It recomputes the native answer and uses the existing v2 contrast
+  to distinguish changed inputs from changed attributions.
 - [From SHAP ranking to an observed edit](EVIDENCE.md) tests the existing
   v2 adapter against independent tree-path contributions. An inexpensive
   grid often finds an edit but can miss the nearest observed value.
